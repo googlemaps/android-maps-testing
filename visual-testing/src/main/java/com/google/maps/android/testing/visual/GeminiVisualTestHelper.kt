@@ -44,6 +44,7 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 
 /**
  * Helper class to interact with Google's Gemini API for visual verification and UI actions.
@@ -93,9 +94,15 @@ class GeminiVisualTestHelper(
 
     /**
      * Request timeout for the default client. CIO's own default is 15 seconds, which a Gemini vision
-     * request from an emulator can exceed.
+     * request from an emulator can exceed; under high demand even 60 seconds is not always enough.
      */
-    internal const val DEFAULT_REQUEST_TIMEOUT_MILLIS = 60_000L
+    internal const val DEFAULT_REQUEST_TIMEOUT_MILLIS = 120_000L
+
+    /** Total attempts for one Gemini request, including the first one. */
+    internal const val MAX_ATTEMPTS = 3
+
+    /** Delay before the first retry; it doubles for every retry after that. */
+    internal const val DEFAULT_RETRY_BASE_DELAY_MILLIS = 2_000L
 
     internal fun createDefaultHttpClient(): HttpClient = HttpClient(CIO) {
       engine {
@@ -369,42 +376,62 @@ class GeminiVisualTestHelper(
     performActionFromPrompt(prompt, uiDevice, apiKey)
   }
 
+  /**
+   * Base delay before retrying a transient Gemini failure. Doubles on every attempt. Tests set it
+   * to zero.
+   */
+  internal var retryBaseDelayMillis: Long = DEFAULT_RETRY_BASE_DELAY_MILLIS
+
+  /**
+   * Posts [request] to [url], retrying transient failures: request timeouts and other network
+   * errors, `429 Too Many Requests`, and `5xx` server errors such as `503` when the model is
+   * under high demand. Any other status fails immediately.
+   */
   private suspend fun executeWithRetry(
     url: String,
     apiKey: String,
     request: GeminiRequest,
-    maxRetries: Int = 3,
+    maxAttempts: Int = MAX_ATTEMPTS,
   ): HttpResponse {
-    var attempts = 0
-    var lastResponse: HttpResponse? = null
-
-    while (attempts < maxRetries) {
-      attempts++
-      val response: HttpResponse = client.post(url) {
-        header(API_KEY_HEADER, apiKey)
-        contentType(ContentType.Application.Json)
-        setBody(json.encodeToString(request))
+    for (attempt in 1..maxAttempts) {
+      val isLastAttempt = attempt == maxAttempts
+      val response: HttpResponse = try {
+        client.post(url) {
+          header(API_KEY_HEADER, apiKey)
+          contentType(ContentType.Application.Json)
+          setBody(json.encodeToString(request))
+        }
+      } catch (e: IOException) {
+        // HttpRequestTimeoutException and the connect/socket timeouts are IOExceptions.
+        if (isLastAttempt) {
+          Log.e(TAG, "Gemini API request failed after $attempt attempts", e)
+          throw e
+        }
+        backOff(attempt, maxAttempts, "Gemini API request failed with ${e::class.simpleName}")
+        continue
       }
 
       if (response.status == HttpStatusCode.OK) {
         return response
       }
 
-      lastResponse = response
-      if (response.status == HttpStatusCode.TooManyRequests || response.status == HttpStatusCode.ServiceUnavailable) {
-        val backoffMs = 1500L * attempts
-        Log.w(TAG, "Transient Gemini API status ${response.status}. Retrying in ${backoffMs}ms ($attempts/$maxRetries)...")
-        delay(backoffMs)
-      } else {
-        break
+      if (isLastAttempt || !response.status.isTransient()) {
+        val errorBody = response.bodyAsText()
+        Log.e(TAG, "Gemini API failed with status ${response.status}: $errorBody")
+        throw IllegalStateException("Gemini API request failed with status ${response.status}:\n$errorBody")
       }
+      backOff(attempt, maxAttempts, "Transient Gemini API status ${response.status}")
     }
-
-    val finalStatus = lastResponse?.status ?: HttpStatusCode.InternalServerError
-    val errorBody = lastResponse?.bodyAsText() ?: "No response"
-    Log.e(TAG, "Gemini API failed with status $finalStatus: $errorBody")
-    throw IllegalStateException("Gemini API request failed with status $finalStatus:\n$errorBody")
+    error("unreachable: maxAttempts must be at least 1, was $maxAttempts")
   }
+
+  private suspend fun backOff(attempt: Int, maxAttempts: Int, reason: String) {
+    val backoffMs = retryBaseDelayMillis shl (attempt - 1)
+    Log.w(TAG, "$reason. Retrying in ${backoffMs}ms ($attempt/$maxAttempts)...")
+    delay(backoffMs)
+  }
+
+  private fun HttpStatusCode.isTransient(): Boolean = this == HttpStatusCode.TooManyRequests || value in 500..599
 
   private fun Bitmap.toBase64EncodedJpeg(quality: Int = 85): String {
     val safeBitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && config == Bitmap.Config.HARDWARE) {
