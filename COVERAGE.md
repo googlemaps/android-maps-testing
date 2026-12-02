@@ -39,7 +39,7 @@ Measured at `ac814df` (#40), recorded 2026-12-02T10:34:57Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `716aad6` (#35), recorded 2026-11-24T23:24:17Z.
+Measured at `ac814df` (#40), recorded 2026-12-02T10:35:01Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-02 | `ac814df` | #40 | 80.76% | +0.29 | n/a | n/a | fix: retry Gemini timeouts and transient server errors in visual tests |
+| 2026-12-02 | `ac814df` | #40 | 80.76% | +0.29 | 84.35% | n/a | fix: retry Gemini timeouts and transient server errors in visual tests |
 | 2026-11-24 | `f1135fc` | #36 | 80.47% | 0.00 | n/a | n/a | refactor!: move robolectric Kotlin extensions out of .ktx subpackages |
 | 2026-11-24 | `716aad6` | #35 | 80.47% | 0.00 | 84.35% | 0.00 | chore: prepare 1.0.0-rc03 release |
 | 2026-11-24 | `09e97c7` | #27 | 80.47% | 0.00 | 84.35% | 0.00 | chore(ci): guard against unauthorized JDK and toolchain changes in agent-leftovers |
