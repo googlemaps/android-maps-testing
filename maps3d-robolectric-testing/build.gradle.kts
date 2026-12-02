@@ -31,7 +31,11 @@ kotlin {
 
 android {
   namespace = "com.google.maps.android.robolectric.maps3d"
-  compileSdk = 37
+  compileSdk {
+      version = release(37) {
+          minorApiLevel = 1
+      }
+  }
 
   defaultConfig {
     minSdk = 24
