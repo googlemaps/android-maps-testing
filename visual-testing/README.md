@@ -117,6 +117,10 @@ export GEMINI_API_KEY="your-gemini-api-key"
 @RunWith(AndroidJUnit4::class)
 class VisualMapSampleTest : BaseVisualTest() {
 
+  // Report the test as skipped, not failed, when Gemini stays unavailable (e.g. 503 under high
+  // demand), so an outage on Gemini's side does not break CI.
+  override val skipWhenGeminiUnavailable = true
+
   @Test
   fun verifyStoreLocatorMapRendering() = runBlocking {
     // 1. Launch MainActivity
@@ -212,7 +216,13 @@ class VisualMapSampleTest : BaseVisualTest() {
       return
     }
 
-    val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, apiKey)
+    val geminiResponse = try {
+      helper.analyzeImage(screenshotBitmap, prompt, apiKey)
+    } catch (e: GeminiUnavailableException) {
+      if (!skipWhenGeminiUnavailable) throw e
+      Log.w("BaseVisualTest", "Gemini is unavailable, skipping the visual verification for '$testName'", e)
+      throw AssumptionViolatedException("Skipping Gemini visual verification for '$testName': Gemini is unavailable. ${e.message}", e)
+    }
     Log.i("BaseVisualTest", "Gemini response for '$testName':\n$geminiResponse")
 
     assertTrue("Gemini returned a null response for '$testName'", geminiResponse != null)
@@ -270,7 +280,7 @@ val visualTestHelper = GeminiVisualTestHelper(preferredModel = "gemini-3.8-flash
 
 ## CI Emulator Setup & Troubleshooting
 
-When running `:visual-testing` instrumented tests on CI emulators (such as GitHub Actions `google_apis` images), keep three common pitfalls in mind:
+When running `:visual-testing` instrumented tests on CI emulators (such as GitHub Actions `google_apis` images), keep four common pitfalls in mind:
 
 1. **Missing `org.apache.http.legacy` on older Play Services emulators**: Even with a recent `play-services-maps`, the map renderer runs inside Google Play Services and can crash with `NoClassDefFoundError: org/apache/http/ProtocolVersion` on API 28+ devices running older Play Services or the legacy renderer. Declare the optional library inside `<application>` in your app's `AndroidManifest.xml` (see `app/src/main/AndroidManifest.xml`):
    ```xml
@@ -280,6 +290,10 @@ When running `:visual-testing` instrumented tests on CI emulators (such as GitHu
    ```
 2. **Map tile authorization on ephemeral debug keystores**: CI runners generate a new debug signing key on each run, so a `MAPS_API_KEY` restricted to a local workstation's SHA-1 fingerprint will fail to load map tiles. Configure a CI Maps API key restricted by API targets (`Maps SDK for Android`) rather than a workstation SHA-1.
 3. **Defer camera bounds fitting until `MapView` layout**: Calling `CameraUpdateFactory.newLatLngBounds(...)` before a `MapView` has non-zero dimensions (especially inside Jetpack Compose `AndroidView`) can leave the camera uncentered when the screenshot is captured. Wrap initial bounds fitting in `mapView.doOnLayout { ... }` so markers are framed reliably before capture (see `renderStoresOnMap` in `app/src/main/java/com/google/maps/android/testing/sample/ui/main/MainScreen.kt`).
+4. **Gemini unavailable under high demand**: `GeminiVisualTestHelper` makes up to three attempts, with backoff, when a request times out or Gemini answers `429` or `5xx`. If Gemini is still unavailable after the last attempt, it throws `GeminiUnavailableException`, which fails the test by default. To report the test as skipped instead, so an outage on Gemini's side does not break CI, override `skipWhenGeminiUnavailable` in your `BaseVisualTest` subclass (as `VisualMapSampleTest` does). Gemini rejecting the screenshot, or any other error, still fails the test:
+   ```kotlin
+   override val skipWhenGeminiUnavailable = true
+   ```
 
 ---
 

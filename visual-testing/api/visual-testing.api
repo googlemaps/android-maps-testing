@@ -71,6 +71,7 @@ public abstract class com/google/maps/android/testing/visual/BaseVisualTest {
 	protected final fun getGeminiApiKey ()Ljava/lang/String;
 	protected fun getHelper ()Lcom/google/maps/android/testing/visual/GeminiVisualTestHelper;
 	protected final fun getInstrumentation ()Landroid/app/Instrumentation;
+	protected fun getSkipWhenGeminiUnavailable ()Z
 	protected final fun getUiDevice ()Landroidx/test/uiautomator/UiDevice;
 	protected fun loadGoldenBaseline (Ljava/lang/String;Ljava/io/File;)Landroid/graphics/Bitmap;
 	public final fun verifyScreenshotWithGoldenFallback (Ljava/lang/String;Landroid/graphics/Bitmap;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/io/File;DZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -199,6 +200,11 @@ public final synthetic class com/google/maps/android/testing/visual/GeminiRespon
 
 public final class com/google/maps/android/testing/visual/GeminiResponse$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/google/maps/android/testing/visual/GeminiUnavailableException : java/lang/IllegalStateException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
 public final class com/google/maps/android/testing/visual/GeminiVisualTestHelper {

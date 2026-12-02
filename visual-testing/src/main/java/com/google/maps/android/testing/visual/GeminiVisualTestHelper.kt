@@ -385,7 +385,10 @@ class GeminiVisualTestHelper(
   /**
    * Posts [request] to [url], retrying transient failures: request timeouts and other network
    * errors, `429 Too Many Requests`, and `5xx` server errors such as `503` when the model is
-   * under high demand. Any other status fails immediately.
+   * under high demand. Any other status fails immediately with an [IllegalStateException].
+   *
+   * @throws GeminiUnavailableException when the last attempt still fails with one of those
+   *   transient errors.
    */
   private suspend fun executeWithRetry(
     url: String,
@@ -405,7 +408,7 @@ class GeminiVisualTestHelper(
         // HttpRequestTimeoutException and the connect/socket timeouts are IOExceptions.
         if (isLastAttempt) {
           Log.e(TAG, "Gemini API request failed after $attempt attempts", e)
-          throw e
+          throw GeminiUnavailableException("Gemini API request failed after $attempt attempts: $e", e)
         }
         backOff(attempt, maxAttempts, "Gemini API request failed with ${e::class.simpleName}")
         continue
@@ -415,10 +418,12 @@ class GeminiVisualTestHelper(
         return response
       }
 
-      if (isLastAttempt || !response.status.isTransient()) {
+      val isTransient = response.status.isTransient()
+      if (isLastAttempt || !isTransient) {
         val errorBody = response.bodyAsText()
         Log.e(TAG, "Gemini API failed with status ${response.status}: $errorBody")
-        throw IllegalStateException("Gemini API request failed with status ${response.status}:\n$errorBody")
+        val message = "Gemini API request failed with status ${response.status}:\n$errorBody"
+        throw if (isTransient) GeminiUnavailableException(message) else IllegalStateException(message)
       }
       backOff(attempt, maxAttempts, "Transient Gemini API status ${response.status}")
     }
