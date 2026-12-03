@@ -168,7 +168,7 @@ class GoldenFallbackLogicTest {
 
     val error = assertThrows(AssumptionViolatedException::class.java) {
       runBlocking {
-        unavailableGeminiHarness(skip = true).verifyScreenshotWithGoldenFallback(
+        skippingUnavailableGeminiHarness().verifyScreenshotWithGoldenFallback(
           testName = "unavailable_skip",
           screenshotBitmap = solidBitmap(Color.RED),
           prompt = "Verify the map",
@@ -188,7 +188,7 @@ class GoldenFallbackLogicTest {
 
     assertThrows(GeminiUnavailableException::class.java) {
       runBlocking {
-        unavailableGeminiHarness(skip = false).verifyScreenshotWithGoldenFallback(
+        unavailableGeminiHarness().verifyScreenshotWithGoldenFallback(
           testName = "unavailable_fail",
           screenshotBitmap = solidBitmap(Color.RED),
           prompt = "Verify the map",
@@ -223,13 +223,20 @@ class GoldenFallbackLogicTest {
     assertThat(error).hasMessageThat().contains("Gemini visual verification failed")
   }
 
-  private fun unavailableGeminiHarness(skip: Boolean) = object : BaseVisualTest() {
-    override val skipWhenGeminiUnavailable = skip
-    override val helper = GeminiVisualTestHelper(
-      preferredModel = "test-model",
-      client = mockGeminiClient(status = HttpStatusCode.ServiceUnavailable) { """{ "error": { "code": 503 } }""" },
-    ).apply { retryBaseDelayMillis = 0L }
+  /** Leaves [BaseVisualTest.skipWhenGeminiUnavailable] at its default, so tests cover the default. */
+  private fun unavailableGeminiHarness() = object : BaseVisualTest() {
+    override val helper = unavailableGeminiHelper()
   }
+
+  private fun skippingUnavailableGeminiHarness() = object : BaseVisualTest() {
+    override val skipWhenGeminiUnavailable = true
+    override val helper = unavailableGeminiHelper()
+  }
+
+  private fun unavailableGeminiHelper() = GeminiVisualTestHelper(
+    preferredModel = "test-model",
+    client = mockGeminiClient(status = HttpStatusCode.ServiceUnavailable) { """{ "error": { "code": 503 } }""" },
+  ).apply { retryBaseDelayMillis = 0L }
 
   private fun geminiHarness(answer: String) = object : BaseVisualTest() {
     override val helper = GeminiVisualTestHelper(
