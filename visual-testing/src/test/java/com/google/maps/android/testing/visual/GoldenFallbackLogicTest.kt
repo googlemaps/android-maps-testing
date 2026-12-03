@@ -19,9 +19,11 @@ package com.google.maps.android.testing.visual
 import android.graphics.Bitmap
 import android.graphics.Color
 import com.google.common.truth.Truth.assertThat
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertThrows
+import org.junit.AssumptionViolatedException
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -159,6 +161,82 @@ class GoldenFallbackLogicTest {
     assertThat(error).hasMessageThat().contains("Gemini visual verification failed")
     assertThat(File(goldensDir, "negated.png").exists()).isFalse()
   }
+
+  @Test
+  fun skipsWhenGeminiStaysUnavailableAndSkippingIsEnabled() {
+    val goldensDir = tempFolder.newFolder("goldens")
+
+    val error = assertThrows(AssumptionViolatedException::class.java) {
+      runBlocking {
+        skippingUnavailableGeminiHarness().verifyScreenshotWithGoldenFallback(
+          testName = "unavailable_skip",
+          screenshotBitmap = solidBitmap(Color.RED),
+          prompt = "Verify the map",
+          goldensDirectory = goldensDir,
+        )
+      }
+    }
+
+    assertThat(error).hasMessageThat().contains("Gemini is unavailable")
+    assertThat(error).hasCauseThat().isInstanceOf(GeminiUnavailableException::class.java)
+    assertThat(File(goldensDir, "unavailable_skip.png").exists()).isFalse()
+  }
+
+  @Test
+  fun failsWhenGeminiStaysUnavailableByDefault() {
+    val goldensDir = tempFolder.newFolder("goldens")
+
+    assertThrows(GeminiUnavailableException::class.java) {
+      runBlocking {
+        unavailableGeminiHarness().verifyScreenshotWithGoldenFallback(
+          testName = "unavailable_fail",
+          screenshotBitmap = solidBitmap(Color.RED),
+          prompt = "Verify the map",
+          goldensDirectory = goldensDir,
+        )
+      }
+    }
+  }
+
+  @Test
+  fun stillFailsOnRejectedScreenshotWhenSkippingIsEnabled() {
+    val goldensDir = tempFolder.newFolder("goldens")
+    val harness = object : BaseVisualTest() {
+      override val skipWhenGeminiUnavailable = true
+      override val helper = GeminiVisualTestHelper(
+        preferredModel = "test-model",
+        client = mockGeminiClient { generateContentResponse("FAILED: the map is blank") },
+      )
+    }
+
+    val error = assertThrows(AssertionError::class.java) {
+      runBlocking {
+        harness.verifyScreenshotWithGoldenFallback(
+          testName = "rejected_with_skip",
+          screenshotBitmap = solidBitmap(Color.RED),
+          prompt = "Verify the map",
+          goldensDirectory = goldensDir,
+        )
+      }
+    }
+
+    assertThat(error).hasMessageThat().contains("Gemini visual verification failed")
+  }
+
+  /** Leaves [BaseVisualTest.skipWhenGeminiUnavailable] at its default, so tests cover the default. */
+  private fun unavailableGeminiHarness() = object : BaseVisualTest() {
+    override val helper = unavailableGeminiHelper()
+  }
+
+  private fun skippingUnavailableGeminiHarness() = object : BaseVisualTest() {
+    override val skipWhenGeminiUnavailable = true
+    override val helper = unavailableGeminiHelper()
+  }
+
+  private fun unavailableGeminiHelper() = GeminiVisualTestHelper(
+    preferredModel = "test-model",
+    client = mockGeminiClient(status = HttpStatusCode.ServiceUnavailable) { """{ "error": { "code": 503 } }""" },
+  ).apply { retryBaseDelayMillis = 0L }
 
   private fun geminiHarness(answer: String) = object : BaseVisualTest() {
     override val helper = GeminiVisualTestHelper(

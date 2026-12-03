@@ -33,6 +33,10 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class VisualMapSampleTest : BaseVisualTest() {
 
+  // Report the test as skipped, not failed, when Gemini stays unavailable (e.g. 503 under high
+  // demand), so an outage on Gemini's side does not break CI.
+  override val skipWhenGeminiUnavailable = true
+
   @Test
   fun verifyStoreLocatorMapRendering() = runBlocking {
     // 1. Launch MainActivity
