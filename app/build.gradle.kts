@@ -41,7 +41,11 @@ powerAssert {
 
 android {
     namespace = "com.google.maps.android.testing.sample"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     val secretsFile = rootProject.file("secrets.properties")
     val props = Properties()
     if (secretsFile.exists()) {
