@@ -39,12 +39,12 @@ Measured at `46387c3` (#44), recorded 2026-12-07T18:54:28Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `d28981c` (#39), recorded 2026-12-03T12:28:41Z.
+Measured at `46387c3` (#44), recorded 2026-12-07T18:54:31Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `app` | 194/230 | 84.35% | `█████████████████░░░` | 41/95 | 43.16% |
-| **TOTAL** | 194/230 | 84.35% | `█████████████████░░░` | 41/95 | 43.16% |
+| `app` | 194/230 | 84.35% | `█████████████████░░░` | 42/103 | 40.78% |
+| **TOTAL** | 194/230 | 84.35% | `█████████████████░░░` | 42/103 | 40.78% |
 
 ## Trend (last 30 commits)
 
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | n/a | n/a | chore(deps): bump Kotlin to 2.5.0 |
+| 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-03 | `d28981c` | #39 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 7 updates |
 | 2026-12-02 | `ac814df` | #40 | 80.76% | +0.29 | 84.35% | n/a | fix: retry Gemini timeouts and transient server errors in visual tests |
 | 2026-11-24 | `f1135fc` | #36 | 80.47% | 0.00 | n/a | n/a | refactor!: move robolectric Kotlin extensions out of .ktx subpackages |
