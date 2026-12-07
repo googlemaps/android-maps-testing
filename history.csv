@@ -152,3 +152,8 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-03T12:28:36Z,d28981c,39,chore(deps): bump the gradle-minor-and-patch group with 7 updates,unit,TOTAL,2410,2984,80.76,582,1199,48.54,13807,17560,78.63
 2026-12-03T12:28:41Z,d28981c,39,chore(deps): bump the gradle-minor-and-patch group with 7 updates,instrumentation,app,194,230,84.35,41,95,43.16,1389,1759,78.97
 2026-12-03T12:28:41Z,d28981c,39,chore(deps): bump the gradle-minor-and-patch group with 7 updates,instrumentation,TOTAL,194,230,84.35,41,95,43.16,1389,1759,78.97
+2026-12-07T18:54:28Z,46387c3,44,chore(deps): bump Kotlin to 2.5.0,unit,golden-testing,236,261,90.42,58,100,58.0,1293,1569,82.41
+2026-12-07T18:54:28Z,46387c3,44,chore(deps): bump Kotlin to 2.5.0,unit,maps3d-robolectric-testing,364,508,71.65,54,106,50.94,1851,2489,74.37
+2026-12-07T18:54:28Z,46387c3,44,chore(deps): bump Kotlin to 2.5.0,unit,robolectric-testing,1599,1898,84.25,333,642,51.87,8462,10072,84.02
+2026-12-07T18:54:28Z,46387c3,44,chore(deps): bump Kotlin to 2.5.0,unit,visual-testing,211,317,66.56,129,317,40.69,2198,3371,65.2
+2026-12-07T18:54:28Z,46387c3,44,chore(deps): bump Kotlin to 2.5.0,unit,TOTAL,2410,2984,80.76,574,1165,49.27,13804,17501,78.88

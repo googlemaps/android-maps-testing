@@ -25,15 +25,15 @@ require combining the raw execution data rather than the XML reports.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering the three published library modules (`robolectric-testing`, `golden-testing`, `visual-testing`).
 
-Measured at `d28981c` (#39), recorded 2026-12-03T12:28:36Z.
+Measured at `46387c3` (#44), recorded 2026-12-07T18:54:28Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
 | `golden-testing` | 236/261 | 90.42% | `██████████████████░░` | 58/100 | 58.00% |
 | `maps3d-robolectric-testing` | 364/508 | 71.65% | `██████████████░░░░░░` | 54/106 | 50.94% |
 | `robolectric-testing` | 1,599/1,898 | 84.25% | `█████████████████░░░` | 333/642 | 51.87% |
-| `visual-testing` | 211/317 | 66.56% | `█████████████░░░░░░░` | 137/351 | 39.03% |
-| **TOTAL** | 2,410/2,984 | 80.76% | `████████████████░░░░` | 582/1,199 | 48.54% |
+| `visual-testing` | 211/317 | 66.56% | `█████████████░░░░░░░` | 129/317 | 40.69% |
+| **TOTAL** | 2,410/2,984 | 80.76% | `████████████████░░░░` | 574/1,165 | 49.27% |
 
 ### Instrumentation tests
 
@@ -53,15 +53,16 @@ Measured at `d28981c` (#39), recorded 2026-12-03T12:28:41Z.
 ```mermaid
 xychart-beta
     title "Line Coverage Trend (%)"
-    x-axis ["3067825", "b936651", "79b030b", "b645de8", "511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c"]
+    x-axis ["b936651", "79b030b", "b645de8", "511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3"]
     y-axis "Coverage %" 0 --> 100
-    line [78.88, 78.88, 78.88, 78.88, 82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76]
+    line [78.88, 78.88, 78.88, 82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76]
 ```
 
 Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | n/a | n/a | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-03 | `d28981c` | #39 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 7 updates |
 | 2026-12-02 | `ac814df` | #40 | 80.76% | +0.29 | 84.35% | n/a | fix: retry Gemini timeouts and transient server errors in visual tests |
 | 2026-11-24 | `f1135fc` | #36 | 80.47% | 0.00 | n/a | n/a | refactor!: move robolectric Kotlin extensions out of .ktx subpackages |
