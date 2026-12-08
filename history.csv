@@ -171,3 +171,5 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-08T05:18:26Z,601c893,43,chore(deps): bump the gradle-minor-and-patch group with 6 updates,unit,robolectric-testing,1599,1898,84.25,333,642,51.87,8462,10072,84.02
 2026-12-08T05:18:26Z,601c893,43,chore(deps): bump the gradle-minor-and-patch group with 6 updates,unit,visual-testing,211,317,66.56,129,317,40.69,2198,3371,65.2
 2026-12-08T05:18:26Z,601c893,43,chore(deps): bump the gradle-minor-and-patch group with 6 updates,unit,TOTAL,2410,2984,80.76,574,1165,49.27,13804,17501,78.88
+2026-12-08T05:18:31Z,601c893,43,chore(deps): bump the gradle-minor-and-patch group with 6 updates,instrumentation,app,194,230,84.35,41,95,43.16,1389,1759,78.97
+2026-12-08T05:18:31Z,601c893,43,chore(deps): bump the gradle-minor-and-patch group with 6 updates,instrumentation,TOTAL,194,230,84.35,41,95,43.16,1389,1759,78.97

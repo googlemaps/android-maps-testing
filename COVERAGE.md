@@ -39,12 +39,12 @@ Measured at `601c893` (#43), recorded 2026-12-08T05:18:26Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `fe8b392` (#45), recorded 2026-12-08T03:19:17Z.
+Measured at `601c893` (#43), recorded 2026-12-08T05:18:31Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `app` | 194/230 | 84.35% | `█████████████████░░░` | 41/103 | 39.81% |
-| **TOTAL** | 194/230 | 84.35% | `█████████████████░░░` | 41/103 | 39.81% |
+| `app` | 194/230 | 84.35% | `█████████████████░░░` | 41/95 | 43.16% |
+| **TOTAL** | 194/230 | 84.35% | `█████████████████░░░` | 41/95 | 43.16% |
 
 ## Trend (last 30 commits)
 
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-08 | `601c893` | #43 | 80.76% | 0.00 | n/a | n/a | chore(deps): bump the gradle-minor-and-patch group with 6 updates |
+| 2026-12-08 | `601c893` | #43 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 6 updates |
 | 2026-12-08 | `fe8b392` | #45 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-03 | `d28981c` | #39 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 7 updates |

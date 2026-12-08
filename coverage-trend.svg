@@ -104,7 +104,7 @@
   <circle cx="765.0" cy="81.6" r="4" fill="#4285F4" stroke="#ffffff" stroke-width="1.5">
     <title>601c893: 80.76% (unit)</title>
   </circle>
-  <path d="M 202.9,74.7 L 232.5,74.7 L 262.1,74.7 L 291.7,83.0 L 321.2,83.0 L 350.8,74.7 L 380.4,74.7 L 410.0,74.7 L 439.6,74.7 L 469.2,74.7 L 528.3,74.7 L 557.9,74.7 L 587.5,74.7 L 646.7,74.7 L 676.2,74.7 L 705.8,74.7 L 735.4,74.7" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="4,4" />
+  <path d="M 202.9,74.7 L 232.5,74.7 L 262.1,74.7 L 291.7,83.0 L 321.2,83.0 L 350.8,74.7 L 380.4,74.7 L 410.0,74.7 L 439.6,74.7 L 469.2,74.7 L 528.3,74.7 L 557.9,74.7 L 587.5,74.7 L 646.7,74.7 L 676.2,74.7 L 705.8,74.7 L 735.4,74.7 L 765.0,74.7" fill="none" stroke="#34A853" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="4,4" />
   <circle cx="350.8" cy="74.7" r="4" fill="#34A853" stroke="#ffffff" stroke-width="1.5">
     <title>b02f546: 84.35% (instrumentation)</title>
   </circle>
@@ -137,6 +137,9 @@
   </circle>
   <circle cx="735.4" cy="74.7" r="4" fill="#34A853" stroke="#ffffff" stroke-width="1.5">
     <title>e4d508c: 84.35% (instrumentation)</title>
+  </circle>
+  <circle cx="765.0" cy="74.7" r="4" fill="#34A853" stroke="#ffffff" stroke-width="1.5">
+    <title>09e97c7: 84.35% (instrumentation)</title>
   </circle>
   <text x="55.0" y="265" class="commit-label">b645de8</text>
   <text x="84.6" y="265" class="commit-label">511d74c</text>
