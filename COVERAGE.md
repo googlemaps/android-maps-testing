@@ -25,7 +25,7 @@ require combining the raw execution data rather than the XML reports.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering the three published library modules (`robolectric-testing`, `golden-testing`, `visual-testing`).
 
-Measured at `fe8b392` (#45), recorded 2026-12-08T03:19:13Z.
+Measured at `601c893` (#43), recorded 2026-12-08T05:18:26Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -53,15 +53,16 @@ Measured at `fe8b392` (#45), recorded 2026-12-08T03:19:17Z.
 ```mermaid
 xychart-beta
     title "Line Coverage Trend (%)"
-    x-axis ["79b030b", "b645de8", "511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392"]
+    x-axis ["b645de8", "511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893"]
     y-axis "Coverage %" 0 --> 100
-    line [78.88, 78.88, 82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76]
+    line [78.88, 82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76]
 ```
 
 Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 2026-12-08 | `601c893` | #43 | 80.76% | 0.00 | n/a | n/a | chore(deps): bump the gradle-minor-and-patch group with 6 updates |
 | 2026-12-08 | `fe8b392` | #45 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
 | 2026-12-03 | `d28981c` | #39 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 7 updates |
@@ -91,4 +92,3 @@ Total line coverage per suite, newest first.
 | 2026-11-03 | `3067825` | n/a | 78.88% | 0.00 | n/a | n/a | docs(skills): add testing paradigm skills and region-tagged references in .agents/skills |
 | 2026-11-03 | `c2bd264` | n/a | 78.88% | -0.46 | n/a | n/a | feat: improve developer onboarding, KTX ergonomics, and cookbook docs |
 | 2026-11-01 | `e3bd2d2` | n/a | 79.34% | 0.00 | n/a | n/a | chore: support Kotlin Power-Assert alternative, Version Catalog docs, and bump deps |
-| 2026-11-01 | `47be0ab` | n/a | 79.34% | n/a | n/a | n/a | feat: initial release of Android Maps Testing Toolkit (1.0.0-rc01) |
