@@ -30,6 +30,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
+import org.junit.AssumptionViolatedException
 import java.io.File
 import java.io.FileOutputStream
 import java.util.concurrent.TimeUnit
@@ -56,6 +57,17 @@ abstract class BaseVisualTest {
    * supply a custom HTTP client.
    */
   protected open val helper: GeminiVisualTestHelper = GeminiVisualTestHelper()
+
+  /**
+   * When true, [verifyScreenshotWithGoldenFallback] skips the test (through JUnit's `Assume`)
+   * instead of failing it if Gemini is still unavailable after every retry, for example when the
+   * model keeps answering `503` under high demand (see [GeminiUnavailableException]). The test is
+   * reported as skipped, not passed. Any other failure, such as Gemini rejecting the screenshot or
+   * an invalid API key, still fails the test.
+   *
+   * Defaults to false, so an unavailable Gemini fails the test unless you opt in.
+   */
+  protected open val skipWhenGeminiUnavailable: Boolean = false
 
   /**
    * Resolves the Gemini API key from various configuration sources.
@@ -200,7 +212,13 @@ abstract class BaseVisualTest {
       return
     }
 
-    val geminiResponse = helper.analyzeImage(screenshotBitmap, prompt, apiKey)
+    val geminiResponse = try {
+      helper.analyzeImage(screenshotBitmap, prompt, apiKey)
+    } catch (e: GeminiUnavailableException) {
+      if (!skipWhenGeminiUnavailable) throw e
+      Log.w("BaseVisualTest", "Gemini is unavailable, skipping the visual verification for '$testName'", e)
+      throw AssumptionViolatedException("Skipping Gemini visual verification for '$testName': Gemini is unavailable. ${e.message}", e)
+    }
     Log.i("BaseVisualTest", "Gemini response for '$testName':\n$geminiResponse")
 
     assertTrue("Gemini returned a null response for '$testName'", geminiResponse != null)

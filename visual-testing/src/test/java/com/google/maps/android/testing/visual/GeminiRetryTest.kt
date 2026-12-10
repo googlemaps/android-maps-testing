@@ -85,9 +85,10 @@ class GeminiRetryTest {
   fun rethrowsTimeoutWhenEveryAttemptTimesOut() {
     val client = scriptedClient(Outcome.Timeout, Outcome.Timeout, Outcome.Timeout)
 
-    assertThrows(HttpRequestTimeoutException::class.java) {
+    val error = assertThrows(GeminiUnavailableException::class.java) {
       runBlocking { helper(client).analyzeImage(bitmap, "Verify the map", "key") }
     }
+    assertThat(error).hasCauseThat().isInstanceOf(HttpRequestTimeoutException::class.java)
     assertThat(client.calls).isEqualTo(GeminiVisualTestHelper.MAX_ATTEMPTS)
   }
 
@@ -99,7 +100,7 @@ class GeminiRetryTest {
       Outcome.Respond(HttpStatusCode.ServiceUnavailable),
     )
 
-    val error = assertThrows(IllegalStateException::class.java) {
+    val error = assertThrows(GeminiUnavailableException::class.java) {
       runBlocking { helper(client).analyzeImage(bitmap, "Verify the map", "key") }
     }
     assertThat(error).hasMessageThat().contains("503")
@@ -114,6 +115,7 @@ class GeminiRetryTest {
       runBlocking { helper(client).analyzeImage(bitmap, "Verify the map", "key") }
     }
     assertThat(error).hasMessageThat().contains("400")
+    assertThat(error).isNotInstanceOf(GeminiUnavailableException::class.java)
     assertThat(client.calls).isEqualTo(1)
   }
 
