@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0-rc03](https://github.com/googlemaps/android-maps-testing/compare/v1.0.0-rc03...v1.1.0-rc03) (2026-12-10)
+
+
+### Features
+
+* skip visual tests when Gemini stays unavailable ([#42](https://github.com/googlemaps/android-maps-testing/issues/42)) ([8aa533e](https://github.com/googlemaps/android-maps-testing/commit/8aa533ed8688d130c4e4a9d47ec4f18ec5e4cf21))
+
+
+### Bug Fixes
+
+* retry Gemini timeouts and transient server errors in visual tests ([#40](https://github.com/googlemaps/android-maps-testing/issues/40)) ([ac814df](https://github.com/googlemaps/android-maps-testing/commit/ac814df0ed606c812a5c6f3d141c9d7ee8a6e3b3))
+* **visual:** wait for rendered map content to settle in waitForMapRendering ([#37](https://github.com/googlemaps/android-maps-testing/issues/37)) ([9fda7e7](https://github.com/googlemaps/android-maps-testing/commit/9fda7e791aebaf820320887164731419064295c5))
+
 ## [1.0.0-rc03](https://github.com/googlemaps/android-maps-testing/compare/v1.0.0-rc02...v1.0.0-rc03) (2026-11-24)
 
 
