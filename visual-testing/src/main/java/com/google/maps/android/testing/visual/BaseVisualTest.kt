@@ -20,6 +20,7 @@ import android.app.Instrumentation
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -131,16 +132,79 @@ abstract class BaseVisualTest {
 
   /**
    * Waits for MapView rendering to settle before taking a screenshot.
+   *
+   * Briefly waits for a `"Google Map"` accessibility node to appear (falling back to the full
+   * screen if no matching node is present) and then uses the remaining [timeoutSeconds] budget to
+   * poll screenshots until map tiles/overlays have rendered and stabilized across consecutive
+   * frames.
    */
   protected fun waitForMapRendering(timeoutSeconds: Long = 30) {
-    // First check for accessibility presence
-    uiDevice.wait(Until.hasObject(By.descContains("Google Map")), 3000)
+    if (timeoutSeconds <= 0L) return
 
-    // Allow OpenGL / Vulkan tile drawing and vector overlay shaders to settle
+    val totalTimeoutMillis = TimeUnit.SECONDS.toMillis(timeoutSeconds)
+    val startMillis = SystemClock.elapsedRealtime()
+    val deadlineMillis = startMillis + totalTimeoutMillis
+
+    // Wait briefly for the Google Map accessibility node so we can scope readiness checks to the
+    // map bounds, while reserving budget to fall back to full-screen settle checks if the map view
+    // uses a custom or localized content description.
+    val mapNodeDescription = "Google Map"
+    val nodeWaitMillis = minOf(totalTimeoutMillis / 2, 3_000L)
+    val mapNodeFound = uiDevice.wait(
+      Until.hasObject(By.descContains(mapNodeDescription)),
+      nodeWaitMillis,
+    ) == true
+    if (!mapNodeFound) {
+      Log.w(
+        "BaseVisualTest",
+        "Accessibility node containing \"$mapNodeDescription\" was not found within " +
+          "${nodeWaitMillis}ms; falling back to full-screen map rendering settle check.",
+      )
+    }
+
+    val remainingMillis = (deadlineMillis - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
+    if (remainingMillis == 0L) {
+      Log.w(
+        "BaseVisualTest",
+        "Timed out after ${timeoutSeconds}s before map rendering settle check could run.",
+      )
+      return
+    }
+
+    val probeFile = File(context.cacheDir, "_map_readiness_probe.png")
     try {
-      TimeUnit.SECONDS.sleep(timeoutSeconds.coerceAtMost(5))
-    } catch (e: InterruptedException) {
-      Thread.currentThread().interrupt()
+      val settled = MapRenderingReadiness.waitUntilSettled(
+        timeoutMillis = remainingMillis,
+        nowMillis = { SystemClock.elapsedRealtime() },
+        sleepMillis = { millis ->
+          try {
+            Thread.sleep(millis)
+          } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            throw IllegalStateException("Interrupted while waiting for map rendering", e)
+          }
+        },
+        boundsProvider = { uiDevice.findObject(By.descContains(mapNodeDescription))?.visibleBounds },
+        captureFrame = {
+          probeFile.parentFile?.mkdirs()
+          if (uiDevice.takeScreenshot(probeFile)) {
+            BitmapFactory.decodeFile(probeFile.absolutePath)
+          } else {
+            null
+          }
+        },
+      )
+      val elapsedMillis = SystemClock.elapsedRealtime() - startMillis
+      if (settled) {
+        Log.i("BaseVisualTest", "Map rendering settled in ${elapsedMillis}ms.")
+      } else {
+        Log.w(
+          "BaseVisualTest",
+          "Map rendering did not settle within ${timeoutSeconds}s (${elapsedMillis}ms elapsed); proceeding with capture.",
+        )
+      }
+    } finally {
+      probeFile.delete()
     }
   }
 
