@@ -121,9 +121,10 @@ abstract class BaseVisualTest {
   /**
    * Waits for MapView rendering to settle before taking a screenshot.
    *
-   * Uses the full [timeoutSeconds] budget to wait for the map view to appear in the UI hierarchy
-   * and then polls screenshots of the map region until map tiles/overlays have rendered and
-   * stabilized across consecutive frames.
+   * Briefly waits for a `"Google Map"` accessibility node to appear (falling back to the full
+   * screen if no matching node is present) and then uses the remaining [timeoutSeconds] budget to
+   * poll screenshots until map tiles/overlays have rendered and stabilized across consecutive
+   * frames.
    */
   protected fun waitForMapRendering(timeoutSeconds: Long = 30) {
     if (timeoutSeconds <= 0L) return
@@ -132,12 +133,29 @@ abstract class BaseVisualTest {
     val startMillis = SystemClock.elapsedRealtime()
     val deadlineMillis = startMillis + totalTimeoutMillis
 
-    // Wait for the Google Map accessibility node to appear within the full timeout budget
-    uiDevice.wait(Until.hasObject(By.descContains("Google Map")), totalTimeoutMillis)
+    // Wait briefly for the Google Map accessibility node so we can scope readiness checks to the
+    // map bounds, while reserving budget to fall back to full-screen settle checks if the map view
+    // uses a custom or localized content description.
+    val mapNodeDescription = "Google Map"
+    val nodeWaitMillis = minOf(totalTimeoutMillis / 2, 3_000L)
+    val mapNodeFound = uiDevice.wait(
+      Until.hasObject(By.descContains(mapNodeDescription)),
+      nodeWaitMillis,
+    ) == true
+    if (!mapNodeFound) {
+      Log.w(
+        "BaseVisualTest",
+        "Accessibility node containing \"$mapNodeDescription\" was not found within " +
+          "${nodeWaitMillis}ms; falling back to full-screen map rendering settle check.",
+      )
+    }
 
     val remainingMillis = (deadlineMillis - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
     if (remainingMillis == 0L) {
-      Log.w("BaseVisualTest", "Timed out after ${timeoutSeconds}s waiting for Google Map view to appear.")
+      Log.w(
+        "BaseVisualTest",
+        "Timed out after ${timeoutSeconds}s before map rendering settle check could run.",
+      )
       return
     }
 
@@ -149,11 +167,12 @@ abstract class BaseVisualTest {
         sleepMillis = { millis ->
           try {
             Thread.sleep(millis)
-          } catch (_: InterruptedException) {
+          } catch (e: InterruptedException) {
             Thread.currentThread().interrupt()
+            throw IllegalStateException("Interrupted while waiting for map rendering", e)
           }
         },
-        boundsProvider = { uiDevice.findObject(By.descContains("Google Map"))?.visibleBounds },
+        boundsProvider = { uiDevice.findObject(By.descContains(mapNodeDescription))?.visibleBounds },
         captureFrame = {
           probeFile.parentFile?.mkdirs()
           if (uiDevice.takeScreenshot(probeFile)) {

@@ -157,6 +157,30 @@ class MapRenderingReadinessTest {
     assertThat(captures).isEqualTo(0)
   }
 
+  @Test
+  fun waitUntilSettled_propagatesSleepExceptionAndRecyclesPreviousFrame() {
+    var captures = 0
+    val firstRendered = createRenderedMapBitmap(offset = 0)
+
+    val thrown = runCatching {
+      MapRenderingReadiness.waitUntilSettled(
+        timeoutMillis = 30_000L,
+        pollIntervalMillis = 500L,
+        nowMillis = { 0L },
+        sleepMillis = { throw IllegalStateException("Interrupted while waiting for map rendering") },
+        boundsProvider = { Rect(0, 0, 200, 200) },
+        captureFrame = {
+          captures++
+          firstRendered
+        },
+      )
+    }.exceptionOrNull()
+
+    assertThat(thrown).isInstanceOf(IllegalStateException::class.java)
+    assertThat(captures).isEqualTo(1)
+    assertThat(firstRendered.isRecycled).isTrue()
+  }
+
   private fun createSolidBitmap(color: Int, size: Int = 200): Bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply {
     eraseColor(color)
   }
