@@ -25,15 +25,15 @@ require combining the raw execution data rather than the XML reports.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering the three published library modules (`robolectric-testing`, `golden-testing`, `visual-testing`).
 
-Measured at `601c893` (#43), recorded 2026-12-08T05:18:26Z.
+Measured at `8aa533e` (#42), recorded 2026-12-10T08:30:43Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
 | `golden-testing` | 236/261 | 90.42% | `██████████████████░░` | 58/100 | 58.00% |
 | `maps3d-robolectric-testing` | 364/508 | 71.65% | `██████████████░░░░░░` | 54/106 | 50.94% |
 | `robolectric-testing` | 1,599/1,898 | 84.25% | `█████████████████░░░` | 333/642 | 51.87% |
-| `visual-testing` | 211/317 | 66.56% | `█████████████░░░░░░░` | 129/317 | 40.69% |
-| **TOTAL** | 2,410/2,984 | 80.76% | `████████████████░░░░` | 574/1,165 | 49.27% |
+| `visual-testing` | 220/326 | 67.48% | `█████████████░░░░░░░` | 133/321 | 41.43% |
+| **TOTAL** | 2,419/2,993 | 80.82% | `████████████████░░░░` | 578/1,169 | 49.44% |
 
 ### Instrumentation tests
 
@@ -53,15 +53,16 @@ Measured at `601c893` (#43), recorded 2026-12-08T05:18:31Z.
 ```mermaid
 xychart-beta
     title "Line Coverage Trend (%)"
-    x-axis ["b645de8", "511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893"]
+    x-axis ["511d74c", "23f9208", "e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893", "8aa533e"]
     y-axis "Coverage %" 0 --> 100
-    line [78.88, 82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76]
+    line [82.12, 82.12, 82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76, 80.82]
 ```
 
 Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 2026-12-10 | `8aa533e` | #42 | 80.82% | +0.06 | n/a | n/a | feat: skip visual tests when Gemini stays unavailable |
 | 2026-12-08 | `601c893` | #43 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 6 updates |
 | 2026-12-08 | `fe8b392` | #45 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
@@ -91,4 +92,3 @@ Total line coverage per suite, newest first.
 | 2026-11-04 | `b936651` | n/a | 78.88% | 0.00 | n/a | n/a | chore: align Maven coordinates and package namespaces to com.google.maps.android |
 | 2026-11-03 | `3067825` | n/a | 78.88% | 0.00 | n/a | n/a | docs(skills): add testing paradigm skills and region-tagged references in .agents/skills |
 | 2026-11-03 | `c2bd264` | n/a | 78.88% | -0.46 | n/a | n/a | feat: improve developer onboarding, KTX ergonomics, and cookbook docs |
-| 2026-11-01 | `e3bd2d2` | n/a | 79.34% | 0.00 | n/a | n/a | chore: support Kotlin Power-Assert alternative, Version Catalog docs, and bump deps |
