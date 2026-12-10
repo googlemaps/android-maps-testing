@@ -178,3 +178,5 @@ timestamp,commit,pr,subject,suite,module,lines_covered,lines_total,line_pct,bran
 2026-12-10T08:30:43Z,8aa533e,42,feat: skip visual tests when Gemini stays unavailable,unit,robolectric-testing,1599,1898,84.25,333,642,51.87,8462,10072,84.02
 2026-12-10T08:30:43Z,8aa533e,42,feat: skip visual tests when Gemini stays unavailable,unit,visual-testing,220,326,67.48,133,321,41.43,2272,3445,65.95
 2026-12-10T08:30:43Z,8aa533e,42,feat: skip visual tests when Gemini stays unavailable,unit,TOTAL,2419,2993,80.82,578,1169,49.44,13878,17575,78.96
+2026-12-10T08:30:49Z,8aa533e,42,feat: skip visual tests when Gemini stays unavailable,instrumentation,app,194,230,84.35,41,95,43.16,1389,1759,78.97
+2026-12-10T08:30:49Z,8aa533e,42,feat: skip visual tests when Gemini stays unavailable,instrumentation,TOTAL,194,230,84.35,41,95,43.16,1389,1759,78.97

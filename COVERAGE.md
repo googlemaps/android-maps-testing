@@ -39,7 +39,7 @@ Measured at `8aa533e` (#42), recorded 2026-12-10T08:30:43Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `601c893` (#43), recorded 2026-12-08T05:18:31Z.
+Measured at `8aa533e` (#42), recorded 2026-12-10T08:30:49Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-10 | `8aa533e` | #42 | 80.82% | +0.06 | n/a | n/a | feat: skip visual tests when Gemini stays unavailable |
+| 2026-12-10 | `8aa533e` | #42 | 80.82% | +0.06 | 84.35% | 0.00 | feat: skip visual tests when Gemini stays unavailable |
 | 2026-12-08 | `601c893` | #43 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 6 updates |
 | 2026-12-08 | `fe8b392` | #45 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): update dependencies (2026-12-07) |
 | 2026-12-07 | `46387c3` | #44 | 80.76% | 0.00 | 84.35% | 0.00 | chore(deps): bump Kotlin to 2.5.0 |
