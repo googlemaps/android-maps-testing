@@ -39,7 +39,7 @@ Measured at `5dfabe3` (#47), recorded 2026-12-17T19:31:26Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `5d8125c` (#46), recorded 2026-12-16T18:50:37Z.
+Measured at `5dfabe3` (#47), recorded 2026-12-17T19:31:30Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-17 | `5dfabe3` | #47 | 80.31% | 0.00 | n/a | n/a | chore: prepare 1.0.0 release |
+| 2026-12-17 | `5dfabe3` | #47 | 80.31% | 0.00 | 84.35% | 0.00 | chore: prepare 1.0.0 release |
 | 2026-12-16 | `5d8125c` | #46 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 2 updates |
 | 2026-12-10 | `9fda7e7` | #37 | 80.31% | -0.51 | 84.35% | 0.00 | fix(visual): wait for rendered map content to settle in waitForMapRendering |
 | 2026-12-10 | `8aa533e` | #42 | 80.82% | +0.06 | 84.35% | 0.00 | feat: skip visual tests when Gemini stays unavailable |
