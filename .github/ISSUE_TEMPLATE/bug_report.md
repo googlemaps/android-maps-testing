@@ -27,7 +27,7 @@ Please be sure to include as much information as possible:
 #### Environment details
 
 1. Target SDK / Robolectric version
-2. Android Maps Testing library version (`1.0.0-rc01`, etc.)
+2. Android Maps Testing library version (`1.0.0`, etc.)
 3. JVM / OS version
 
 #### Steps to reproduce
