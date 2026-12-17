@@ -25,7 +25,7 @@ require combining the raw execution data rather than the XML reports.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering the three published library modules (`robolectric-testing`, `golden-testing`, `visual-testing`).
 
-Measured at `5d8125c` (#46), recorded 2026-12-16T18:50:33Z.
+Measured at `5dfabe3` (#47), recorded 2026-12-17T19:31:26Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -53,15 +53,16 @@ Measured at `5d8125c` (#46), recorded 2026-12-16T18:50:37Z.
 ```mermaid
 xychart-beta
     title "Line Coverage Trend (%)"
-    x-axis ["e6a975a", "5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893", "8aa533e", "9fda7e7", "5d8125c"]
+    x-axis ["5bedf9a", "b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893", "8aa533e", "9fda7e7", "5d8125c", "5dfabe3"]
     y-axis "Coverage %" 0 --> 100
-    line [82.12, 82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76, 80.82, 80.31, 80.31]
+    line [82.12, 82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76, 80.82, 80.31, 80.31, 80.31]
 ```
 
 Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 2026-12-17 | `5dfabe3` | #47 | 80.31% | 0.00 | n/a | n/a | chore: prepare 1.0.0 release |
 | 2026-12-16 | `5d8125c` | #46 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 2 updates |
 | 2026-12-10 | `9fda7e7` | #37 | 80.31% | -0.51 | 84.35% | 0.00 | fix(visual): wait for rendered map content to settle in waitForMapRendering |
 | 2026-12-10 | `8aa533e` | #42 | 80.82% | +0.06 | 84.35% | 0.00 | feat: skip visual tests when Gemini stays unavailable |
@@ -91,4 +92,3 @@ Total line coverage per suite, newest first.
 | 2026-11-10 | `511d74c` | #7 | 82.12% | +3.24 | n/a | n/a | fix(visual): harden the Gemini golden fallback |
 | 2026-11-10 | `b645de8` | #6 | 78.88% | 0.00 | n/a | n/a | fix: limit release-please version updates to this library's versions |
 | 2026-11-10 | `79b030b` | #13 | 78.88% | 0.00 | 80.00% | n/a | chore(deps): bump actions/setup-java from 6.1.0 to 6.2.0 |
-| 2026-11-04 | `b936651` | n/a | 78.88% | 0.00 | n/a | n/a | chore: align Maven coordinates and package namespaces to com.google.maps.android |
