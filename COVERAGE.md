@@ -39,7 +39,7 @@ Measured at `df76c62` (#49), recorded 2026-12-21T19:58:34Z.
 
 Emulator tests run by `./gradlew connectedAndroidTest`, covering the modules that own androidTest sources.
 
-Measured at `5cfc85c` (#50), recorded 2026-12-21T19:57:31Z.
+Measured at `df76c62` (#49), recorded 2026-12-21T19:58:38Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -62,7 +62,7 @@ Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 2026-12-21 | `df76c62` | #49 | 80.31% | 0.00 | n/a | n/a | chore(deps): bump the github-actions-minor-and-patch group with 2 updates |
+| 2026-12-21 | `df76c62` | #49 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump the github-actions-minor-and-patch group with 2 updates |
 | 2026-12-21 | `5cfc85c` | #50 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump gradle-wrapper |
 | 2026-12-17 | `5dfabe3` | #47 | 80.31% | 0.00 | 84.35% | 0.00 | chore: prepare 1.0.0 release |
 | 2026-12-16 | `5d8125c` | #46 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 2 updates |
