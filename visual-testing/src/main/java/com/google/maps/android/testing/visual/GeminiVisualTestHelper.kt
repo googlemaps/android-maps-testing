@@ -61,8 +61,18 @@ import java.io.IOException
  */
 class GeminiVisualTestHelper(
   private val preferredModel: String? = null,
-  private val client: HttpClient = createDefaultHttpClient(),
+  private val client: HttpClient,
 ) {
+
+  /**
+   * Creates a [GeminiVisualTestHelper] using the default HTTP client and model resolution.
+   */
+  constructor() : this(preferredModel = null, client = createDefaultHttpClient())
+
+  /**
+   * Creates a [GeminiVisualTestHelper] with an explicit [preferredModel] and the default HTTP client.
+   */
+  constructor(preferredModel: String?) : this(preferredModel = preferredModel, client = createDefaultHttpClient())
 
   companion object {
     private const val TAG = "GeminiVisualTestHelper"

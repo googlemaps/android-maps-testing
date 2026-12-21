@@ -212,6 +212,7 @@ public final class com/google/maps/android/testing/visual/GeminiVisualTestHelper
 	public static final field DEFAULT_FALLBACK_MODEL Ljava/lang/String;
 	public static final field LATEST_MODEL Ljava/lang/String;
 	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
 	public fun <init> (Ljava/lang/String;Lio/ktor/client/HttpClient;)V
 	public synthetic fun <init> (Ljava/lang/String;Lio/ktor/client/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun analyzeImage (Landroid/graphics/Bitmap;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
