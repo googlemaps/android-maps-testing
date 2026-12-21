@@ -25,7 +25,7 @@ require combining the raw execution data rather than the XML reports.
 
 JVM tests run by `./gradlew koverXmlReportDebug`, covering the three published library modules (`robolectric-testing`, `golden-testing`, `visual-testing`).
 
-Measured at `5cfc85c` (#50), recorded 2026-12-21T19:57:28Z.
+Measured at `df76c62` (#49), recorded 2026-12-21T19:58:34Z.
 
 | Module | Lines | Line % | | Branches | Branch % |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -53,15 +53,16 @@ Measured at `5cfc85c` (#50), recorded 2026-12-21T19:57:31Z.
 ```mermaid
 xychart-beta
     title "Line Coverage Trend (%)"
-    x-axis ["b02f546", "5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893", "8aa533e", "9fda7e7", "5d8125c", "5dfabe3", "5cfc85c"]
+    x-axis ["5e4209c", "d4af6e9", "704b93a", "5f76072", "66f64ff", "b6ff914", "a00fd27", "0a2b8d4", "c9c3a59", "6ec74f6", "e4d508c", "09e97c7", "716aad6", "f1135fc", "ac814df", "d28981c", "46387c3", "fe8b392", "601c893", "8aa533e", "9fda7e7", "5d8125c", "5dfabe3", "5cfc85c", "df76c62"]
     y-axis "Coverage %" 0 --> 100
-    line [82.12, 82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76, 80.82, 80.31, 80.31, 80.31, 80.31]
+    line [82.12, 82.28, 82.28, 82.28, 82.28, 82.28, 82.28, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.47, 80.76, 80.76, 80.76, 80.76, 80.76, 80.82, 80.31, 80.31, 80.31, 80.31, 80.31]
 ```
 
 Total line coverage per suite, newest first.
 
 | Date | Commit | PR | Unit % | Change | Instr. % | Change | Subject |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 2026-12-21 | `df76c62` | #49 | 80.31% | 0.00 | n/a | n/a | chore(deps): bump the github-actions-minor-and-patch group with 2 updates |
 | 2026-12-21 | `5cfc85c` | #50 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump gradle-wrapper |
 | 2026-12-17 | `5dfabe3` | #47 | 80.31% | 0.00 | 84.35% | 0.00 | chore: prepare 1.0.0 release |
 | 2026-12-16 | `5d8125c` | #46 | 80.31% | 0.00 | 84.35% | 0.00 | chore(deps): bump the gradle-minor-and-patch group with 2 updates |
@@ -91,4 +92,3 @@ Total line coverage per suite, newest first.
 | 2026-11-10 | `e6a975a` | #10 | 82.12% | 0.00 | n/a | n/a | chore: group dependabot minor and patch updates |
 | 2026-11-10 | `23f9208` | #8 | 82.12% | 0.00 | n/a | n/a | build: stop keeping credential placeholders in gradle.properties |
 | 2026-11-10 | `511d74c` | #7 | 82.12% | +3.24 | n/a | n/a | fix(visual): harden the Gemini golden fallback |
-| 2026-11-10 | `b645de8` | #6 | 78.88% | 0.00 | n/a | n/a | fix: limit release-please version updates to this library's versions |
