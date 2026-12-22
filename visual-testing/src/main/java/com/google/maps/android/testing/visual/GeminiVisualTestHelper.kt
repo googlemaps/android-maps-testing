@@ -61,7 +61,7 @@ import java.io.IOException
  */
 class GeminiVisualTestHelper(
   private val preferredModel: String? = null,
-  private val client: HttpClient,
+  private val client: HttpClient = createDefaultHttpClient(),
 ) {
 
   /**

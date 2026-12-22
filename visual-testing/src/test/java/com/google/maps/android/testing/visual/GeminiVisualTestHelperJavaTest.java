@@ -18,6 +18,7 @@ package com.google.maps.android.testing.visual;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.lang.reflect.Constructor;
 import org.junit.Test;
 
 public class GeminiVisualTestHelperJavaTest {
@@ -33,5 +34,23 @@ public class GeminiVisualTestHelperJavaTest {
     GeminiVisualTestHelper helper =
         new GeminiVisualTestHelper(GeminiVisualTestHelper.DEFAULT_FALLBACK_MODEL);
     assertThat(helper).isNotNull();
+  }
+
+  @Test
+  public void syntheticDefaultConstructorPreservesClientDefaultForBinaryCompat() throws Exception {
+    Class<?> httpClientClass = Class.forName("io.ktor.client.HttpClient");
+    Class<?> markerClass = Class.forName("kotlin.jvm.internal.DefaultConstructorMarker");
+    Constructor<GeminiVisualTestHelper> syntheticCtor =
+        GeminiVisualTestHelper.class.getConstructor(
+            String.class, httpClientClass, int.class, markerClass);
+
+    // Simulates a caller compiled against 1.0.0 invoking the $default constructor.
+    GeminiVisualTestHelper withModel =
+        syntheticCtor.newInstance(GeminiVisualTestHelper.DEFAULT_FALLBACK_MODEL, null, 2, null);
+    assertThat(withModel).isNotNull();
+
+    // Simulates a caller compiled against 1.0.0 calling GeminiVisualTestHelper()
+    GeminiVisualTestHelper withDefaults = syntheticCtor.newInstance(null, null, 3, null);
+    assertThat(withDefaults).isNotNull();
   }
 }
