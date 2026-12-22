@@ -27,6 +27,8 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapView;
 import com.google.android.gms.maps.Projection;
 import com.google.android.gms.maps.UiSettings;
+import com.google.android.gms.maps.model.AdvancedMarker;
+import com.google.android.gms.maps.model.AdvancedMarkerOptions;
 import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.Circle;
 import com.google.android.gms.maps.model.CircleOptions;
@@ -34,6 +36,7 @@ import com.google.android.gms.maps.model.GroundOverlay;
 import com.google.android.gms.maps.model.GroundOverlayOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.MapCapabilities;
 import com.google.android.gms.maps.model.MapColorScheme;
 import com.google.android.gms.maps.model.MapStyleOptions;
 import com.google.android.gms.maps.model.Marker;
@@ -114,6 +117,9 @@ public class ShadowGoogleMap {
   private GoogleMap.OnMyLocationButtonClickListener onMyLocationButtonClickListener;
   private GoogleMap.OnMyLocationClickListener onMyLocationClickListener;
   private GoogleMap.OnPoiClickListener onPoiClickListener;
+  private MapCapabilities mapCapabilities;
+  private final List<GoogleMap.OnMapCapabilitiesChangedListener> onMapCapabilitiesChangedListeners =
+      new ArrayList<>();
 
   private final List<Marker> markers = new ArrayList<>();
   private final List<Polygon> polygons = new ArrayList<>();
@@ -491,14 +497,34 @@ public class ShadowGoogleMap {
 
   @Implementation
   protected Marker addMarker(final MarkerOptions options) {
-    Class<?> delegateClass = getDelegateInterface(Marker.class);
-    Object dummyDelegate = createDummyDelegate(delegateClass);
+    final Marker marker;
+    if (options instanceof AdvancedMarkerOptions) {
+      AdvancedMarkerOptions advancedOptions = (AdvancedMarkerOptions) options;
+      Class<?> delegateClass = getDelegateInterface(AdvancedMarker.class);
+      Object dummyDelegate = createDummyDelegate(delegateClass);
+      AdvancedMarker advancedMarker =
+          ReflectionHelpers.callConstructor(
+              AdvancedMarker.class, ClassParameter.from(delegateClass, dummyDelegate));
+      ShadowAdvancedMarker shadow = (ShadowAdvancedMarker) Shadow.extract(advancedMarker);
+      populateMarkerShadow(shadow, options);
+      shadow.setIconView(advancedOptions.getIconView());
+      shadow.setCollisionBehavior(advancedOptions.getCollisionBehavior());
+      marker = advancedMarker;
+    } else {
+      Class<?> delegateClass = getDelegateInterface(Marker.class);
+      Object dummyDelegate = createDummyDelegate(delegateClass);
+      marker =
+          ReflectionHelpers.callConstructor(
+              Marker.class, ClassParameter.from(delegateClass, dummyDelegate));
+      ShadowMarker shadow = (ShadowMarker) Shadow.extract(marker);
+      populateMarkerShadow(shadow, options);
+    }
 
-    Marker marker =
-        ReflectionHelpers.callConstructor(
-            Marker.class, ClassParameter.from(delegateClass, dummyDelegate));
+    markers.add(marker);
+    return marker;
+  }
 
-    ShadowMarker shadow = (ShadowMarker) Shadow.extract(marker);
+  private void populateMarkerShadow(ShadowMarker shadow, MarkerOptions options) {
     shadow.setPosition(options.getPosition());
     shadow.setTitle(options.getTitle());
     shadow.setSnippet(options.getSnippet());
@@ -511,10 +537,11 @@ public class ShadowGoogleMap {
     shadow.setAnchor(options.getAnchorU(), options.getAnchorV());
     shadow.setInfoWindowAnchor(options.getInfoWindowAnchorU(), options.getInfoWindowAnchorV());
     shadow.setIcon(options.getIcon());
+    ShadowMarkerOptions optionsShadow = (ShadowMarkerOptions) Shadow.extract(options);
+    if (optionsShadow != null) {
+      shadow.setContentDescription(optionsShadow.getContentDescription());
+    }
     shadow.setGoogleMap(realGoogleMap);
-
-    markers.add(marker);
-    return marker;
   }
 
   @Implementation
@@ -705,6 +732,17 @@ public class ShadowGoogleMap {
     return new ArrayList<>(markers);
   }
 
+  /** Returns all active {@link AdvancedMarker} instances currently added to this map. */
+  public List<AdvancedMarker> getAdvancedMarkers() {
+    List<AdvancedMarker> result = new ArrayList<>();
+    for (Marker marker : markers) {
+      if (marker instanceof AdvancedMarker) {
+        result.add((AdvancedMarker) marker);
+      }
+    }
+    return result;
+  }
+
   public List<Polygon> getPolygons() {
     return new ArrayList<>(polygons);
   }
@@ -813,6 +851,65 @@ public class ShadowGoogleMap {
   @Implementation
   protected void setOnPoiClickListener(GoogleMap.OnPoiClickListener listener) {
     this.onPoiClickListener = listener;
+  }
+
+  @Implementation
+  protected MapCapabilities getMapCapabilities() {
+    if (mapCapabilities == null) {
+      Class<?> delegateClass = getDelegateInterface(MapCapabilities.class);
+      Object dummyDelegate = createDummyDelegate(delegateClass);
+      mapCapabilities =
+          ReflectionHelpers.callConstructor(
+              MapCapabilities.class, ClassParameter.from(delegateClass, dummyDelegate));
+    }
+    return mapCapabilities;
+  }
+
+  @Implementation
+  protected void addOnMapCapabilitiesChangedListener(
+      GoogleMap.OnMapCapabilitiesChangedListener listener) {
+    if (listener != null && !onMapCapabilitiesChangedListeners.contains(listener)) {
+      onMapCapabilitiesChangedListeners.add(listener);
+    }
+  }
+
+  @Implementation
+  protected void removeOnMapCapabilitiesChangedListener(
+      GoogleMap.OnMapCapabilitiesChangedListener listener) {
+    onMapCapabilitiesChangedListeners.remove(listener);
+  }
+
+  /**
+   * Updates {@link MapCapabilities#isAdvancedMarkersAvailable()} and notifies any registered {@link
+   * GoogleMap.OnMapCapabilitiesChangedListener}s.
+   */
+  public void setAdvancedMarkersAvailable(boolean available) {
+    MapCapabilities capabilities = getMapCapabilities();
+    ShadowMapCapabilities shadow = (ShadowMapCapabilities) Shadow.extract(capabilities);
+    if (shadow.isAdvancedMarkersAvailable() != available) {
+      shadow.setAdvancedMarkersAvailable(available);
+      notifyMapCapabilitiesChanged(capabilities);
+    }
+  }
+
+  /**
+   * Updates {@link MapCapabilities#isDataDrivenStylingAvailable()} and notifies any registered
+   * {@link GoogleMap.OnMapCapabilitiesChangedListener}s.
+   */
+  public void setDataDrivenStylingAvailable(boolean available) {
+    MapCapabilities capabilities = getMapCapabilities();
+    ShadowMapCapabilities shadow = (ShadowMapCapabilities) Shadow.extract(capabilities);
+    if (shadow.isDataDrivenStylingAvailable() != available) {
+      shadow.setDataDrivenStylingAvailable(available);
+      notifyMapCapabilitiesChanged(capabilities);
+    }
+  }
+
+  private void notifyMapCapabilitiesChanged(MapCapabilities capabilities) {
+    for (GoogleMap.OnMapCapabilitiesChangedListener listener :
+        new ArrayList<>(onMapCapabilitiesChangedListeners)) {
+      listener.onMapCapabilitiesChanged(capabilities);
+    }
   }
 
   public void clickMap(LatLng latLng) {

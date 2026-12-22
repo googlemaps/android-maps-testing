@@ -21,6 +21,7 @@ import android.graphics.BitmapFactory;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.PinConfig;
 import java.io.InputStream;
 import java.lang.reflect.Proxy;
 import org.robolectric.RuntimeEnvironment;
@@ -87,6 +88,35 @@ public class ShadowBitmapDescriptorFactory {
   protected static BitmapDescriptor fromBitmap(Bitmap image) {
     String id = image != null ? "bitmap:" + System.identityHashCode(image) : "bitmap:null";
     return createDescriptor(image, id);
+  }
+
+  @Implementation
+  protected static BitmapDescriptor fromPinConfig(PinConfig pinConfig) {
+    if (pinConfig == null) {
+      return createDescriptor(null, "pinConfig:null");
+    }
+    PinConfig.Glyph glyph = pinConfig.getGlyph();
+    String glyphId = "none";
+    if (glyph != null) {
+      String descriptorId = null;
+      if (glyph.getBitmapDescriptor() != null) {
+        ShadowBitmapDescriptor glyphShadow =
+            (ShadowBitmapDescriptor) Shadow.extract(glyph.getBitmapDescriptor());
+        descriptorId = glyphShadow != null ? glyphShadow.getIdentifier() : null;
+      }
+      glyphId =
+          String.format(
+              "text=%s,glyphColor=%d,textColor=%d,bmp=%s",
+              glyph.getText(), glyph.getGlyphColor(), glyph.getTextColor(), descriptorId);
+    }
+    String id =
+        String.format(
+            "pinConfig:bg=%d,border=%d,glyph=[%s]",
+            pinConfig.getBackgroundColor(), pinConfig.getBorderColor(), glyphId);
+    BitmapDescriptor descriptor = createDescriptor(null, id);
+    ShadowBitmapDescriptor shadow = (ShadowBitmapDescriptor) Shadow.extract(descriptor);
+    shadow.setPinConfig(pinConfig);
+    return descriptor;
   }
 
   @Implementation

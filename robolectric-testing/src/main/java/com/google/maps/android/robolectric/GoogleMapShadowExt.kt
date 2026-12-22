@@ -21,22 +21,30 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.UiSettings
+import com.google.android.gms.maps.model.AdvancedMarker
+import com.google.android.gms.maps.model.AdvancedMarkerOptions
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.Circle
 import com.google.android.gms.maps.model.GroundOverlay
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.maps.model.MapCapabilities
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.PinConfig
 import com.google.android.gms.maps.model.Polygon
 import com.google.android.gms.maps.model.Polyline
 import com.google.android.gms.maps.model.TileOverlay
+import com.google.maps.android.robolectric.shadows.ShadowAdvancedMarker
 import com.google.maps.android.robolectric.shadows.ShadowBitmapDescriptor
 import com.google.maps.android.robolectric.shadows.ShadowCircle
 import com.google.maps.android.robolectric.shadows.ShadowGoogleMap
 import com.google.maps.android.robolectric.shadows.ShadowGroundOverlay
+import com.google.maps.android.robolectric.shadows.ShadowMapCapabilities
 import com.google.maps.android.robolectric.shadows.ShadowMapView
 import com.google.maps.android.robolectric.shadows.ShadowMarker
+import com.google.maps.android.robolectric.shadows.ShadowMarkerOptions
 import com.google.maps.android.robolectric.shadows.ShadowPolygon
 import com.google.maps.android.robolectric.shadows.ShadowPolyline
 import com.google.maps.android.robolectric.shadows.ShadowTileOverlay
@@ -58,6 +66,18 @@ val MapView.shadow: ShadowMapView
 /** Typed Robolectric shadow extractor for [Marker]. */
 val Marker.shadow: ShadowMarker
   get() = Shadow.extract(this) as ShadowMarker
+
+/** Typed Robolectric shadow extractor for [AdvancedMarker]. */
+val AdvancedMarker.shadow: ShadowAdvancedMarker
+  get() = Shadow.extract(this) as ShadowAdvancedMarker
+
+/** Typed Robolectric shadow extractor for [MarkerOptions]. */
+val MarkerOptions.shadow: ShadowMarkerOptions
+  get() = Shadow.extract(this) as ShadowMarkerOptions
+
+/** Typed Robolectric shadow extractor for [MapCapabilities]. */
+val MapCapabilities.shadow: ShadowMapCapabilities
+  get() = Shadow.extract(this) as ShadowMapCapabilities
 
 /** Typed Robolectric shadow extractor for [Polygon]. */
 val Polygon.shadow: ShadowPolygon
@@ -94,6 +114,22 @@ val GoogleMap.mapView: MapView?
 /** All active [Marker] instances currently added to this [GoogleMap]. */
 val GoogleMap.markers: List<Marker>
   get() = shadow.markers
+
+/** All active [AdvancedMarker] instances currently added to this [GoogleMap]. */
+val GoogleMap.advancedMarkers: List<AdvancedMarker>
+  get() = shadow.advancedMarkers
+
+/** The accessibility content description configured on this [Marker], or `null` if unset. */
+val Marker.contentDescription: String?
+  get() = shadow.contentDescription
+
+/** The [PinConfig] associated with this [Marker]'s icon, or `null` if not backed by a [PinConfig]. */
+val Marker.pinConfig: PinConfig?
+  get() = shadow.icon?.shadow?.pinConfig
+
+/** The [AdvancedMarkerOptions.CollisionBehavior] of this [AdvancedMarker]. */
+val AdvancedMarker.collisionBehavior: Int
+  get() = shadow.collisionBehavior
 
 /** All active [Polygon] instances currently added to this [GoogleMap]. */
 val GoogleMap.polygons: List<Polygon>
@@ -197,6 +233,15 @@ fun GoogleMap.requireMarker(
     "Expected a marker matching (title=$title, snippet=$snippet, tag=$tag, near=$near) " +
       "on $shadow, but available markers were: ${markers.map { it.shadow }}",
   )
+
+/**
+ * Sets whether [MapCapabilities.isAdvancedMarkersAvailable] reports `true` on this [GoogleMap] and
+ * notifies registered [GoogleMap.OnMapCapabilitiesChangedListener]s.
+ */
+fun GoogleMap.setAdvancedMarkersAvailable(available: Boolean) = shadow.setAdvancedMarkersAvailable(available)
+
+/** Finds a [Marker] by exact [contentDescription], or returns `null`. */
+fun GoogleMap.markerWithContentDescription(contentDescription: String): Marker? = markers.firstOrNull { it.contentDescription == contentDescription }
 
 /** Finds a [Marker] by exact [title], or returns `null`. */
 fun GoogleMap.markerWithTitle(title: String): Marker? = findMarker(title = title)

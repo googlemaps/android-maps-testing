@@ -16,11 +16,19 @@
 
 package com.google.maps.android.robolectric.truth
 
+import android.view.View
+import com.google.android.gms.maps.model.AdvancedMarker
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.PinConfig
+import com.google.common.truth.Fact
 import com.google.common.truth.FailureMetadata
 import com.google.common.truth.Subject
 import com.google.common.truth.Truth.assertAbout
+import com.google.maps.android.robolectric.collisionBehavior
+import com.google.maps.android.robolectric.contentDescription
+import com.google.maps.android.robolectric.hexColor
+import com.google.maps.android.robolectric.pinConfig
 
 // [START maps_robolectric_marker_subject]
 /**
@@ -138,6 +146,81 @@ class MarkerSubject private constructor(
   fun hasZIndex(expectedZIndex: Float, tolerance: Float = 0.01f): MarkerSubject {
     isNotNull()
     check("zIndex").that(actual!!.zIndex).isWithin(tolerance).of(expectedZIndex)
+    return this
+  }
+
+  /** Asserts that the marker's accessibility content description equals [expectedDescription]. */
+  fun hasContentDescription(expectedDescription: String?): MarkerSubject {
+    isNotNull()
+    check("contentDescription").that(actual!!.contentDescription).isEqualTo(expectedDescription)
+    return this
+  }
+
+  /** Asserts that the marker is an [AdvancedMarker]. */
+  fun isAdvancedMarker(): MarkerSubject {
+    isNotNull()
+    check("marker").that(actual).isInstanceOf(AdvancedMarker::class.java)
+    return this
+  }
+
+  /** Asserts that this [AdvancedMarker] uses [expectedView] as its icon view. */
+  fun hasIconView(expectedView: View?): MarkerSubject {
+    isAdvancedMarker()
+    check("iconView").that((actual as AdvancedMarker).iconView).isEqualTo(expectedView)
+    return this
+  }
+
+  /** Asserts that this [AdvancedMarker] has [expectedBehavior] as its collision behavior. */
+  fun hasCollisionBehavior(expectedBehavior: Int): MarkerSubject {
+    isAdvancedMarker()
+    check("collisionBehavior").that((actual as AdvancedMarker).collisionBehavior).isEqualTo(expectedBehavior)
+    return this
+  }
+
+  /** Asserts that the marker's icon is backed by a `PinConfig` with [expectedColor] as its background color. */
+  fun hasPinBackgroundColor(expectedColor: Int): MarkerSubject {
+    isNotNull()
+    val config = actual!!.pinConfig
+    if (config == null) {
+      failWithoutActual(Fact.simpleFact("expected marker to have a PinConfig icon, but pinConfig was null"))
+      return this
+    }
+    if (config.backgroundColor != expectedColor) {
+      failWithoutActual(
+        Fact.fact("expected pin backgroundColor", expectedColor.hexColor),
+        Fact.fact("but was", config.backgroundColor.hexColor),
+      )
+    }
+    return this
+  }
+
+  /** Asserts that the marker's icon is backed by a `PinConfig` with [expectedColor] as its border color. */
+  fun hasPinBorderColor(expectedColor: Int): MarkerSubject {
+    isNotNull()
+    val config = actual!!.pinConfig
+    if (config == null) {
+      failWithoutActual(Fact.simpleFact("expected marker to have a PinConfig icon, but pinConfig was null"))
+      return this
+    }
+    if (config.borderColor != expectedColor) {
+      failWithoutActual(
+        Fact.fact("expected pin borderColor", expectedColor.hexColor),
+        Fact.fact("but was", config.borderColor.hexColor),
+      )
+    }
+    return this
+  }
+
+  /** Asserts that the marker's icon is backed by a `PinConfig` whose glyph text equals [expectedText]. */
+  fun hasPinGlyphText(expectedText: String?): MarkerSubject {
+    isNotNull()
+    val config = actual!!.pinConfig
+    if (config == null) {
+      failWithoutActual(Fact.simpleFact("expected marker to have a PinConfig icon, but pinConfig was null"))
+      return this
+    }
+    val glyph: PinConfig.Glyph? = config.glyph
+    check("pinConfig.glyph.text").that(glyph?.text).isEqualTo(expectedText)
     return this
   }
 

@@ -18,6 +18,7 @@ package com.google.maps.android.robolectric.truth
 
 import android.graphics.Color
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.AdvancedMarker
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MapStyleOptions
@@ -26,6 +27,7 @@ import com.google.common.truth.FailureMetadata
 import com.google.common.truth.Subject
 import com.google.common.truth.Truth.assertAbout
 import com.google.maps.android.robolectric.activeInfoWindowMarker
+import com.google.maps.android.robolectric.advancedMarkers
 import com.google.maps.android.robolectric.cameraTargetBounds
 import com.google.maps.android.robolectric.circles
 import com.google.maps.android.robolectric.contentDescription
@@ -33,6 +35,7 @@ import com.google.maps.android.robolectric.findMarker
 import com.google.maps.android.robolectric.groundOverlays
 import com.google.maps.android.robolectric.hexColor
 import com.google.maps.android.robolectric.mapStyle
+import com.google.maps.android.robolectric.markerWithContentDescription
 import com.google.maps.android.robolectric.markers
 import com.google.maps.android.robolectric.pixelColorAt
 import com.google.maps.android.robolectric.polygons
@@ -100,10 +103,48 @@ class GoogleMapSubject private constructor(
     check("markers.size").that(actual!!.markers).hasSize(expectedCount)
   }
 
+  /** Asserts that the map currently has [expectedCount] active [AdvancedMarker]s. */
+  fun hasAdvancedMarkerCount(expectedCount: Int): GoogleMapSubject = apply {
+    isNotNull()
+    check("advancedMarkers.size").that(actual!!.advancedMarkers).hasSize(expectedCount)
+  }
+
   /** Asserts that the map currently has zero markers. */
   fun hasNoMarkers(): GoogleMapSubject = apply {
     isNotNull()
     check("markers").that(actual!!.markers).isEmpty()
+  }
+
+  /**
+   * Asserts that the map contains a marker with [expectedDescription] and returns a
+   * [MarkerSubject] scoped to that marker for further chaining.
+   */
+  fun hasMarkerWithContentDescription(expectedDescription: String): MarkerSubject {
+    isNotNull()
+    val marker = actual!!.markerWithContentDescription(expectedDescription)
+    if (marker == null) {
+      failWithoutActual(
+        Fact.fact("expected map to have marker with contentDescription", expectedDescription),
+        Fact.fact("available markers", actual.markers.map { it.shadow }),
+      )
+    }
+    return check("markerWithContentDescription($expectedDescription)").about(MarkerSubject.markers()).that(marker)
+  }
+
+  /** Asserts that the map reports advanced markers as available via `mapCapabilities`. */
+  fun hasAdvancedMarkersAvailable(): GoogleMapSubject = apply {
+    isNotNull()
+    check("mapCapabilities.isAdvancedMarkersAvailable")
+      .that(actual!!.mapCapabilities.isAdvancedMarkersAvailable)
+      .isTrue()
+  }
+
+  /** Asserts that the map reports advanced markers as unavailable via `mapCapabilities`. */
+  fun doesNotHaveAdvancedMarkersAvailable(): GoogleMapSubject = apply {
+    isNotNull()
+    check("mapCapabilities.isAdvancedMarkersAvailable")
+      .that(actual!!.mapCapabilities.isAdvancedMarkersAvailable)
+      .isFalse()
   }
 
   /**
