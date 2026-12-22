@@ -36,6 +36,8 @@ import com.google.android.gms.maps.MapView;
 import com.google.android.gms.maps.MapsInitializer;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.UiSettings;
+import com.google.android.gms.maps.model.AdvancedMarker;
+import com.google.android.gms.maps.model.AdvancedMarkerOptions;
 import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.CameraPosition;
@@ -46,6 +48,7 @@ import com.google.android.gms.maps.model.GroundOverlayOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.PinConfig;
 import com.google.android.gms.maps.model.PointOfInterest;
 import com.google.android.gms.maps.model.Polygon;
 import com.google.android.gms.maps.model.PolygonOptions;
@@ -77,6 +80,9 @@ import org.robolectric.shadows.ShadowLooper;
       ShadowCameraUpdate.class,
       ShadowCameraUpdateFactory.class,
       ShadowMarker.class,
+      ShadowAdvancedMarker.class,
+      ShadowMarkerOptions.class,
+      ShadowMapCapabilities.class,
       ShadowPolygon.class,
       ShadowPolyline.class,
       ShadowProjection.class,
@@ -1102,5 +1108,38 @@ public class ShadowMapViewTest {
 
     // The center pixel (50, 50) should be drawn with BLUE from the marker's custom bitmap
     assertThat(bitmap.getPixel(50, 50)).isEqualTo(Color.BLUE);
+  }
+
+  @Test
+  public void testAdvancedMarkerAndCapabilities() {
+    mapView.onCreate(new Bundle());
+    final AtomicReference<GoogleMap> mapRef = new AtomicReference<>();
+    mapView.getMapAsync(mapRef::set);
+    ShadowLooper.idleMainLooper();
+    GoogleMap map = mapRef.get();
+    ShadowGoogleMap shadowMap = (ShadowGoogleMap) Shadow.extract(map);
+
+    assertThat(map.getMapCapabilities().isAdvancedMarkersAvailable()).isTrue();
+
+    TextView view = new TextView(activity);
+    view.setText("Badge");
+    PinConfig pinConfig = PinConfig.builder().setBackgroundColor(Color.CYAN).build();
+    BitmapDescriptor pinIcon = BitmapDescriptorFactory.fromPinConfig(pinConfig);
+
+    Marker added =
+        map.addMarker(
+            new AdvancedMarkerOptions()
+                .position(new LatLng(37.7749, -122.4194))
+                .title("SF")
+                .contentDescription("SF advanced marker")
+                .collisionBehavior(
+                    AdvancedMarkerOptions.CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL)
+                .icon(pinIcon)
+                .iconView(view));
+
+    assertThat(added).isInstanceOf(AdvancedMarker.class);
+    AdvancedMarker advancedMarker = (AdvancedMarker) added;
+    assertThat(advancedMarker.getIconView()).isSameInstanceAs(view);
+    assertThat(shadowMap.getAdvancedMarkers()).containsExactly(advancedMarker);
   }
 }

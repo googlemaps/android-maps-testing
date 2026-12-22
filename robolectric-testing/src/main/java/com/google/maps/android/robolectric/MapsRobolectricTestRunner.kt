@@ -16,6 +16,7 @@
 
 package com.google.maps.android.robolectric
 
+import com.google.maps.android.robolectric.shadows.ShadowAdvancedMarker
 import com.google.maps.android.robolectric.shadows.ShadowBitmapDescriptor
 import com.google.maps.android.robolectric.shadows.ShadowBitmapDescriptorFactory
 import com.google.maps.android.robolectric.shadows.ShadowCameraUpdate
@@ -23,9 +24,11 @@ import com.google.maps.android.robolectric.shadows.ShadowCameraUpdateFactory
 import com.google.maps.android.robolectric.shadows.ShadowCircle
 import com.google.maps.android.robolectric.shadows.ShadowGoogleMap
 import com.google.maps.android.robolectric.shadows.ShadowGroundOverlay
+import com.google.maps.android.robolectric.shadows.ShadowMapCapabilities
 import com.google.maps.android.robolectric.shadows.ShadowMapView
 import com.google.maps.android.robolectric.shadows.ShadowMapsInitializer
 import com.google.maps.android.robolectric.shadows.ShadowMarker
+import com.google.maps.android.robolectric.shadows.ShadowMarkerOptions
 import com.google.maps.android.robolectric.shadows.ShadowPolygon
 import com.google.maps.android.robolectric.shadows.ShadowPolyline
 import com.google.maps.android.robolectric.shadows.ShadowProjection
@@ -64,6 +67,9 @@ open class MapsRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunne
       ShadowCameraUpdate::class.java,
       ShadowCameraUpdateFactory::class.java,
       ShadowMarker::class.java,
+      ShadowAdvancedMarker::class.java,
+      ShadowMarkerOptions::class.java,
+      ShadowMapCapabilities::class.java,
       ShadowPolygon::class.java,
       ShadowPolyline::class.java,
       ShadowProjection::class.java,

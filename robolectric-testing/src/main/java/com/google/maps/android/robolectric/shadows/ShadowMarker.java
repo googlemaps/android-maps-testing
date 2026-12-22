@@ -51,6 +51,7 @@ public class ShadowMarker {
   private float infoWindowAnchorV = 0.0f;
   private Object tag;
   private BitmapDescriptor icon;
+  private String contentDescription;
   private String id;
 
   private GoogleMap googleMap;
@@ -191,6 +192,19 @@ public class ShadowMarker {
 
   public BitmapDescriptor getIcon() {
     return icon;
+  }
+
+  /**
+   * Returns the accessibility content description configured on this marker, or {@code null} if
+   * unset.
+   */
+  public String getContentDescription() {
+    return contentDescription;
+  }
+
+  /** Sets the accessibility content description for this marker. */
+  public void setContentDescription(String contentDescription) {
+    this.contentDescription = contentDescription;
   }
 
   /**

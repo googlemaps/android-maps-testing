@@ -18,6 +18,7 @@ package com.google.maps.android.robolectric.shadows;
 
 import android.graphics.Bitmap;
 import com.google.android.gms.maps.model.BitmapDescriptor;
+import com.google.android.gms.maps.model.PinConfig;
 import java.util.Objects;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
@@ -40,6 +41,7 @@ public class ShadowBitmapDescriptor {
 
   private Bitmap bitmap;
   private String identifier;
+  private PinConfig pinConfig;
 
   /**
    * Returns the in-memory {@link Bitmap} represented by this descriptor, if created from a bitmap
@@ -64,21 +66,67 @@ public class ShadowBitmapDescriptor {
     this.identifier = identifier;
   }
 
+  /**
+   * Returns the {@link PinConfig} associated with this descriptor, if created via {@code
+   * fromPinConfig}.
+   */
+  public PinConfig getPinConfig() {
+    return pinConfig;
+  }
+
+  /** Sets the {@link PinConfig} associated with this descriptor. */
+  public void setPinConfig(PinConfig pinConfig) {
+    this.pinConfig = pinConfig;
+  }
+
   @Implementation
   @Override
   public boolean equals(Object obj) {
-    if (obj instanceof BitmapDescriptor) {
-      ShadowBitmapDescriptor other = (ShadowBitmapDescriptor) Shadow.extract(obj);
+    ShadowBitmapDescriptor other = null;
+    if (obj instanceof ShadowBitmapDescriptor) {
+      other = (ShadowBitmapDescriptor) obj;
+    } else if (obj instanceof BitmapDescriptor) {
+      other = (ShadowBitmapDescriptor) Shadow.extract(obj);
+    }
+    if (other != null) {
       return Objects.equals(this.identifier, other.identifier)
-          && Objects.equals(this.bitmap, other.bitmap);
+          && Objects.equals(this.bitmap, other.bitmap)
+          && pinConfigsEqual(this.pinConfig, other.pinConfig);
     }
     return false;
+  }
+
+  private static boolean pinConfigsEqual(PinConfig a, PinConfig b) {
+    if (a == b) {
+      return true;
+    }
+    if (a == null || b == null) {
+      return false;
+    }
+    if (a.getBackgroundColor() != b.getBackgroundColor()
+        || a.getBorderColor() != b.getBorderColor()) {
+      return false;
+    }
+    return glyphsEqual(a.getGlyph(), b.getGlyph());
+  }
+
+  private static boolean glyphsEqual(PinConfig.Glyph a, PinConfig.Glyph b) {
+    if (a == b) {
+      return true;
+    }
+    if (a == null || b == null) {
+      return false;
+    }
+    return a.getGlyphColor() == b.getGlyphColor()
+        && a.getTextColor() == b.getTextColor()
+        && Objects.equals(a.getText(), b.getText())
+        && Objects.equals(a.getBitmapDescriptor(), b.getBitmapDescriptor());
   }
 
   @Implementation
   @Override
   public int hashCode() {
-    return Objects.hash(identifier, bitmap);
+    return Objects.hash(identifier, bitmap, pinConfig != null ? pinConfig.getBackgroundColor() : 0);
   }
 
   @Implementation

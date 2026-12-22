@@ -616,7 +616,10 @@ assertGeo(bitmap.getPixel(50, 50) == Color.RED)
 | `GoogleMap` | `ShadowGoogleMap` | Overlays, camera updates (`newLatLngBounds` Mercator zoom, `scrollBy`), user gesture simulation (`REASON_GESTURE`), default SDK marker click behavior, camera target clamping (`setLatLngBoundsForCameraTarget`), `MapColorScheme`, `MapStyleOptions`, `contentDescription`, auto-dispatched `OnMapLoadedCallback`, and snapshots. |
 | `CameraUpdateFactory` | `ShadowCameraUpdateFactory` | `newLatLng`, `newLatLngZoom`, `newLatLngBounds` (with viewport & explicit dimensions), `newCameraPosition`, `zoomIn`, `zoomOut`, `zoomTo`, `zoomBy`, `scrollBy`. |
 | `CameraUpdate` | `ShadowCameraUpdate` | Encapsulates targets, zoom levels, bounds, explicit dimensions, and scroll deltas. |
-| `Marker` | `ShadowMarker` | Position, title, snippet, alpha, rotation, zIndex, dragging, anchor offsets, custom icons, single-active info window state, `remove()`. |
+| `Marker` | `ShadowMarker` | Position, title, snippet, contentDescription, alpha, rotation, zIndex, dragging, anchor offsets, custom icons, single-active info window state, `remove()`. |
+| `AdvancedMarker` | `ShadowAdvancedMarker` | Extends `ShadowMarker` with `iconView` (`getIconView` / `setIconView` with parent check), `collisionBehavior`, and canvas rendering of `View` and `PinConfig` icons. |
+| `MarkerOptions` | `ShadowMarkerOptions` | Retains `contentDescription` configured on `MarkerOptions` and `AdvancedMarkerOptions` for transfer to the created marker. |
+| `MapCapabilities` | `ShadowMapCapabilities` | `isAdvancedMarkersAvailable()`, `isDataDrivenStylingAvailable()`, and `OnMapCapabilitiesChangedListener` dispatch. |
 | `Polygon` | `ShadowPolygon` | Points, holes, stroke/fill color, stroke width, joint types, patterns, zIndex, tags, click callbacks, `remove()`. |
 | `Polyline` | `ShadowPolyline` | Points, color, width, caps, joint types, patterns, spans, zIndex, tags, click callbacks, `remove()`. |
 | `Circle` | `ShadowCircle` | Center, radius, stroke/fill color, stroke width, patterns, zIndex, tags, click callbacks, `remove()`. |

@@ -27,18 +27,21 @@ import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.view.ViewGroup;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapView;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.Projection;
 import com.google.android.gms.maps.internal.IGoogleMapDelegate;
+import com.google.android.gms.maps.model.AdvancedMarker;
 import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.Circle;
 import com.google.android.gms.maps.model.GroundOverlay;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.PinConfig;
 import com.google.android.gms.maps.model.Polygon;
 import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.Tile;
@@ -313,9 +316,13 @@ public class ShadowMapView extends ShadowViewGroup {
 
       Point p = projection.toScreenLocation(pos);
       ShadowMarker shadowMarker = (ShadowMarker) Shadow.extract(marker);
+      View iconView =
+          marker instanceof AdvancedMarker ? ((AdvancedMarker) marker).getIconView() : null;
       Bitmap iconBitmap = shadowMarker.getIconBitmap();
 
-      if (iconBitmap != null) {
+      if (iconView != null) {
+        drawMarkerIconView(canvas, p, shadowMarker, iconView);
+      } else if (iconBitmap != null) {
         float anchorU = shadowMarker.getAnchorU();
         float anchorV = shadowMarker.getAnchorV();
         float left = p.x - (anchorU * iconBitmap.getWidth());
@@ -324,27 +331,131 @@ public class ShadowMapView extends ShadowViewGroup {
         paint.setAlpha((int) (shadowMarker.getAlpha() * 255));
         canvas.drawBitmap(iconBitmap, left, top, paint);
       } else {
-        // Render a simulated default marker pin (red pin with white dot)
-        Paint pinPaint = new Paint();
-        pinPaint.setColor(Color.RED);
-        pinPaint.setStyle(Paint.Style.FILL);
-        pinPaint.setAlpha((int) (shadowMarker.getAlpha() * 255));
-
-        canvas.drawCircle(p.x, p.y - 12, 10, pinPaint);
-
-        Path pinPath = new Path();
-        pinPath.moveTo(p.x - 7, p.y - 12);
-        pinPath.lineTo(p.x + 7, p.y - 12);
-        pinPath.lineTo(p.x, p.y);
-        pinPath.close();
-        canvas.drawPath(pinPath, pinPaint);
-
-        Paint innerPaint = new Paint();
-        innerPaint.setColor(Color.WHITE);
-        innerPaint.setStyle(Paint.Style.FILL);
-        canvas.drawCircle(p.x, p.y - 12, 4, innerPaint);
+        PinConfig pinConfig = resolvePinConfig(marker, shadowMarker);
+        if (pinConfig != null) {
+          drawPinConfigMarker(canvas, p, shadowMarker.getAlpha(), pinConfig);
+        } else {
+          drawDefaultPinMarker(
+              canvas, p, shadowMarker.getAlpha(), Color.RED, Color.RED, Color.WHITE);
+        }
       }
     }
+  }
+
+  private static PinConfig resolvePinConfig(Marker marker, ShadowMarker shadowMarker) {
+    BitmapDescriptor icon = shadowMarker.getIcon();
+    if (icon != null) {
+      ShadowBitmapDescriptor shadowDesc = (ShadowBitmapDescriptor) Shadow.extract(icon);
+      if (shadowDesc != null && shadowDesc.getPinConfig() != null) {
+        return shadowDesc.getPinConfig();
+      }
+    }
+    if (marker instanceof AdvancedMarker) {
+      return PinConfig.builder().build();
+    }
+    return null;
+  }
+
+  private static void drawMarkerIconView(
+      Canvas canvas, Point p, ShadowMarker shadowMarker, View iconView) {
+    if (iconView.getMeasuredWidth() <= 0 || iconView.getMeasuredHeight() <= 0) {
+      int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+      iconView.measure(unspecified, unspecified);
+    }
+    int width = iconView.getMeasuredWidth();
+    int height = iconView.getMeasuredHeight();
+    if (width <= 0 || height <= 0) {
+      return;
+    }
+    if (iconView.getWidth() != width || iconView.getHeight() != height) {
+      iconView.layout(0, 0, width, height);
+    }
+    float left = p.x - (shadowMarker.getAnchorU() * width);
+    float top = p.y - (shadowMarker.getAnchorV() * height);
+    int alphaInt = (int) (shadowMarker.getAlpha() * 255);
+    int saveCount =
+        alphaInt < 255
+            ? canvas.saveLayerAlpha(left, top, left + width, top + height, alphaInt)
+            : canvas.save();
+    canvas.translate(left, top);
+    iconView.draw(canvas);
+    canvas.restoreToCount(saveCount);
+  }
+
+  private static void drawPinConfigMarker(
+      Canvas canvas, Point p, float alpha, PinConfig pinConfig) {
+    PinConfig.Glyph glyph = pinConfig.getGlyph();
+    Bitmap glyphBitmap = null;
+    if (glyph != null && glyph.getBitmapDescriptor() != null) {
+      ShadowBitmapDescriptor glyphShadow =
+          (ShadowBitmapDescriptor) Shadow.extract(glyph.getBitmapDescriptor());
+      if (glyphShadow != null) {
+        glyphBitmap = glyphShadow.getBitmap();
+      }
+    }
+    if (glyphBitmap != null) {
+      drawDefaultPinBody(
+          canvas, p, alpha, pinConfig.getBackgroundColor(), pinConfig.getBorderColor());
+      int destLeft = p.x - 6;
+      int destTop = p.y - 18;
+      Paint paint = new Paint();
+      paint.setAlpha((int) (alpha * 255));
+      canvas.drawBitmap(
+          glyphBitmap, null, new Rect(destLeft, destTop, destLeft + 12, destTop + 12), paint);
+    } else if (glyph != null && glyph.getText() != null && !glyph.getText().isEmpty()) {
+      drawDefaultPinBody(
+          canvas, p, alpha, pinConfig.getBackgroundColor(), pinConfig.getBorderColor());
+      Paint textPaint = new Paint();
+      textPaint.setColor(applyAlpha(glyph.getTextColor(), alpha));
+      textPaint.setTextSize(10f);
+      textPaint.setTextAlign(Paint.Align.CENTER);
+      canvas.drawText(glyph.getText(), p.x, p.y - 9, textPaint);
+    } else {
+      int glyphColor = glyph != null ? glyph.getGlyphColor() : PinConfig.DEFAULT_PIN_GLYPH_COLOR;
+      drawDefaultPinMarker(
+          canvas, p, alpha, pinConfig.getBackgroundColor(), pinConfig.getBorderColor(), glyphColor);
+    }
+  }
+
+  private static void drawDefaultPinMarker(
+      Canvas canvas, Point p, float alpha, int backgroundColor, int borderColor, int glyphColor) {
+    drawDefaultPinBody(canvas, p, alpha, backgroundColor, borderColor);
+    Paint innerPaint = new Paint();
+    innerPaint.setColor(applyAlpha(glyphColor, alpha));
+    innerPaint.setStyle(Paint.Style.FILL);
+    canvas.drawCircle(p.x, p.y - 12, 4, innerPaint);
+  }
+
+  private static void drawDefaultPinBody(
+      Canvas canvas, Point p, float alpha, int backgroundColor, int borderColor) {
+    Paint pinPaint = new Paint();
+    pinPaint.setColor(applyAlpha(backgroundColor, alpha));
+    pinPaint.setStyle(Paint.Style.FILL);
+
+    canvas.drawCircle(p.x, p.y - 12, 10, pinPaint);
+
+    Path pinPath = new Path();
+    pinPath.moveTo(p.x - 7, p.y - 12);
+    pinPath.lineTo(p.x + 7, p.y - 12);
+    pinPath.lineTo(p.x, p.y);
+    pinPath.close();
+    canvas.drawPath(pinPath, pinPaint);
+
+    if (borderColor != backgroundColor) {
+      Paint borderPaint = new Paint();
+      borderPaint.setColor(applyAlpha(borderColor, alpha));
+      borderPaint.setStyle(Paint.Style.STROKE);
+      borderPaint.setStrokeWidth(1.5f);
+      canvas.drawCircle(p.x, p.y - 12, 10, borderPaint);
+    }
+  }
+
+  private static int applyAlpha(int color, float alpha) {
+    if (alpha >= 1.0f) {
+      return color;
+    }
+    int scaledAlpha = Math.max(0, Math.min(255, Math.round(Color.alpha(color) * alpha)));
+    return Color.argb(scaledAlpha, Color.red(color), Color.green(color), Color.blue(color));
   }
 
   private void renderTileOverlays(Canvas canvas, ShadowGoogleMap shadowMap) {

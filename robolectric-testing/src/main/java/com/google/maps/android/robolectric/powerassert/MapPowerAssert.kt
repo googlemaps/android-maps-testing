@@ -18,6 +18,7 @@ package com.google.maps.android.robolectric.powerassert
 
 import android.graphics.Color
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.AdvancedMarker
 import com.google.android.gms.maps.model.Circle
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
@@ -27,7 +28,9 @@ import com.google.android.gms.maps.model.Polyline
 import com.google.maps.android.robolectric.activeInfoWindowMarker
 import com.google.maps.android.robolectric.cameraTarget
 import com.google.maps.android.robolectric.cameraZoom
+import com.google.maps.android.robolectric.contentDescription
 import com.google.maps.android.robolectric.findMarker
+import com.google.maps.android.robolectric.markers
 import com.google.maps.android.robolectric.pixelColorAt
 import com.google.maps.android.robolectric.shadow
 import com.google.maps.android.robolectric.visibleBounds
@@ -193,6 +196,15 @@ fun Marker.matches(
   (near == null || this.position.isNear(near, tolerance)) &&
   (infoWindowShown == null || this.isInfoWindowShown == infoWindowShown) &&
   (visible == null || this.isVisible == visible)
+
+/** Returns `true` if this [Marker] is an [AdvancedMarker]. */
+fun Marker.isAdvancedMarker(): Boolean = this is AdvancedMarker
+
+/** Returns `true` if this [GoogleMap] reports advanced markers as available. */
+fun GoogleMap.hasAdvancedMarkersAvailable(): Boolean = mapCapabilities.isAdvancedMarkersAvailable
+
+/** Returns `true` if this [GoogleMap] contains a [Marker] with [contentDescription]. */
+fun GoogleMap.hasMarkerWithContentDescription(contentDescription: String): Boolean = markers.any { it.contentDescription == contentDescription }
 
 /**
  * Returns `true` if the marker with [title] currently has its info window displayed on this [GoogleMap].

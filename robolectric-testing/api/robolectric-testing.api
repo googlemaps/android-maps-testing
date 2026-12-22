@@ -12,26 +12,33 @@ public final class com/google/maps/android/robolectric/GoogleMapShadowExtKt {
 	public static final fun findMarker (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;)Lcom/google/android/gms/maps/model/Marker;
 	public static synthetic fun findMarker$default (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;ILjava/lang/Object;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun getActiveInfoWindowMarker (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/model/Marker;
+	public static final fun getAdvancedMarkers (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
 	public static final fun getCameraBearing (Lcom/google/android/gms/maps/GoogleMap;)F
 	public static final fun getCameraTarget (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/model/LatLng;
 	public static final fun getCameraTargetBounds (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/model/LatLngBounds;
 	public static final fun getCameraTilt (Lcom/google/android/gms/maps/GoogleMap;)F
 	public static final fun getCameraZoom (Lcom/google/android/gms/maps/GoogleMap;)F
 	public static final fun getCircles (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
+	public static final fun getCollisionBehavior (Lcom/google/android/gms/maps/model/AdvancedMarker;)I
 	public static final fun getContentDescription (Lcom/google/android/gms/maps/GoogleMap;)Ljava/lang/String;
+	public static final fun getContentDescription (Lcom/google/android/gms/maps/model/Marker;)Ljava/lang/String;
 	public static final fun getGroundOverlays (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
 	public static final fun getMapStyle (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/model/MapStyleOptions;
 	public static final fun getMapView (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/MapView;
 	public static final fun getMarkers (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
+	public static final fun getPinConfig (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/android/gms/maps/model/PinConfig;
 	public static final fun getPolygons (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
 	public static final fun getPolylines (Lcom/google/android/gms/maps/GoogleMap;)Ljava/util/List;
 	public static final fun getShadow (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/maps/android/robolectric/shadows/ShadowGoogleMap;
 	public static final fun getShadow (Lcom/google/android/gms/maps/MapView;)Lcom/google/maps/android/robolectric/shadows/ShadowMapView;
 	public static final fun getShadow (Lcom/google/android/gms/maps/UiSettings;)Lcom/google/maps/android/robolectric/shadows/ShadowUiSettings;
+	public static final fun getShadow (Lcom/google/android/gms/maps/model/AdvancedMarker;)Lcom/google/maps/android/robolectric/shadows/ShadowAdvancedMarker;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/BitmapDescriptor;)Lcom/google/maps/android/robolectric/shadows/ShadowBitmapDescriptor;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/Circle;)Lcom/google/maps/android/robolectric/shadows/ShadowCircle;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/GroundOverlay;)Lcom/google/maps/android/robolectric/shadows/ShadowGroundOverlay;
+	public static final fun getShadow (Lcom/google/android/gms/maps/model/MapCapabilities;)Lcom/google/maps/android/robolectric/shadows/ShadowMapCapabilities;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/maps/android/robolectric/shadows/ShadowMarker;
+	public static final fun getShadow (Lcom/google/android/gms/maps/model/MarkerOptions;)Lcom/google/maps/android/robolectric/shadows/ShadowMarkerOptions;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/Polygon;)Lcom/google/maps/android/robolectric/shadows/ShadowPolygon;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/Polyline;)Lcom/google/maps/android/robolectric/shadows/ShadowPolyline;
 	public static final fun getShadow (Lcom/google/android/gms/maps/model/TileOverlay;)Lcom/google/maps/android/robolectric/shadows/ShadowTileOverlay;
@@ -39,10 +46,12 @@ public final class com/google/maps/android/robolectric/GoogleMapShadowExtKt {
 	public static final fun getVisibleBounds (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/android/gms/maps/model/LatLngBounds;
 	public static final fun longClickInfoWindow (Lcom/google/android/gms/maps/model/Marker;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun longClickMap (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;)V
+	public static final fun markerWithContentDescription (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun markerWithTag (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/Object;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun markerWithTitle (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;)Lcom/google/android/gms/maps/model/Marker;
 	public static final fun requireMarker (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;)Lcom/google/android/gms/maps/model/Marker;
 	public static synthetic fun requireMarker$default (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;ILjava/lang/Object;)Lcom/google/android/gms/maps/model/Marker;
+	public static final fun setAdvancedMarkersAvailable (Lcom/google/android/gms/maps/GoogleMap;Z)V
 	public static final fun simulateUserCameraMove (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/CameraUpdate;)V
 	public static final fun simulateUserCameraMove (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;F)V
 	public static synthetic fun simulateUserCameraMove$default (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;FILjava/lang/Object;)V
@@ -101,12 +110,15 @@ public final class com/google/maps/android/robolectric/powerassert/MapPowerAsser
 	public static final fun getMeters (Ljava/lang/Number;)Lcom/google/maps/android/robolectric/truth/Distance;
 	public static final fun getMile (Ljava/lang/Number;)Lcom/google/maps/android/robolectric/truth/Distance;
 	public static final fun getMiles (Ljava/lang/Number;)Lcom/google/maps/android/robolectric/truth/Distance;
+	public static final fun hasAdvancedMarkersAvailable (Lcom/google/android/gms/maps/GoogleMap;)Z
 	public static final fun hasMarker (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;Ljava/lang/Boolean;)Z
 	public static synthetic fun hasMarker$default (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;Ljava/lang/Boolean;ILjava/lang/Object;)Z
+	public static final fun hasMarkerWithContentDescription (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;)Z
 	public static final fun hasOverlayPixelAt (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;I)Z
 	public static synthetic fun hasOverlayPixelAt$default (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;IILjava/lang/Object;)Z
 	public static final fun hasVertexNear (Lcom/google/android/gms/maps/model/Polygon;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;)Z
 	public static synthetic fun hasVertexNear$default (Lcom/google/android/gms/maps/model/Polygon;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;ILjava/lang/Object;)Z
+	public static final fun isAdvancedMarker (Lcom/google/android/gms/maps/model/Marker;)Z
 	public static final fun isCenteredOn (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;Ljava/lang/Float;Lcom/google/maps/android/robolectric/truth/Distance;F)Z
 	public static synthetic fun isCenteredOn$default (Lcom/google/android/gms/maps/GoogleMap;Lcom/google/android/gms/maps/model/LatLng;Ljava/lang/Float;Lcom/google/maps/android/robolectric/truth/Distance;FILjava/lang/Object;)Z
 	public static final fun isInfoWindowShownFor (Lcom/google/android/gms/maps/GoogleMap;Ljava/lang/String;)Z
@@ -117,14 +129,25 @@ public final class com/google/maps/android/robolectric/powerassert/MapPowerAsser
 	public static synthetic fun matches$default (Lcom/google/android/gms/maps/model/Marker;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Z
 }
 
+public class com/google/maps/android/robolectric/shadows/ShadowAdvancedMarker : com/google/maps/android/robolectric/shadows/ShadowMarker {
+	public fun <init> ()V
+	public fun getCollisionBehavior ()I
+	protected fun getIconView ()Landroid/view/View;
+	public fun setCollisionBehavior (I)V
+	protected fun setIconView (Landroid/view/View;)V
+	public fun toString ()Ljava/lang/String;
+}
+
 public class com/google/maps/android/robolectric/shadows/ShadowBitmapDescriptor {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getBitmap ()Landroid/graphics/Bitmap;
 	public fun getIdentifier ()Ljava/lang/String;
+	public fun getPinConfig ()Lcom/google/android/gms/maps/model/PinConfig;
 	public fun hashCode ()I
 	public fun setBitmap (Landroid/graphics/Bitmap;)V
 	public fun setIdentifier (Ljava/lang/String;)V
+	public fun setPinConfig (Lcom/google/android/gms/maps/model/PinConfig;)V
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -146,6 +169,7 @@ public class com/google/maps/android/robolectric/shadows/ShadowBitmapDescriptorF
 	protected static fun fromBitmap (Landroid/graphics/Bitmap;)Lcom/google/android/gms/maps/model/BitmapDescriptor;
 	protected static fun fromFile (Ljava/lang/String;)Lcom/google/android/gms/maps/model/BitmapDescriptor;
 	protected static fun fromPath (Ljava/lang/String;)Lcom/google/android/gms/maps/model/BitmapDescriptor;
+	protected static fun fromPinConfig (Lcom/google/android/gms/maps/model/PinConfig;)Lcom/google/android/gms/maps/model/BitmapDescriptor;
 	protected static fun fromResource (I)Lcom/google/android/gms/maps/model/BitmapDescriptor;
 }
 
@@ -222,6 +246,7 @@ public class com/google/maps/android/robolectric/shadows/ShadowGoogleMap {
 	protected fun addCircle (Lcom/google/android/gms/maps/model/CircleOptions;)Lcom/google/android/gms/maps/model/Circle;
 	protected fun addGroundOverlay (Lcom/google/android/gms/maps/model/GroundOverlayOptions;)Lcom/google/android/gms/maps/model/GroundOverlay;
 	protected fun addMarker (Lcom/google/android/gms/maps/model/MarkerOptions;)Lcom/google/android/gms/maps/model/Marker;
+	protected fun addOnMapCapabilitiesChangedListener (Lcom/google/android/gms/maps/GoogleMap$OnMapCapabilitiesChangedListener;)V
 	protected fun addPolygon (Lcom/google/android/gms/maps/model/PolygonOptions;)Lcom/google/android/gms/maps/model/Polygon;
 	protected fun addPolyline (Lcom/google/android/gms/maps/model/PolylineOptions;)Lcom/google/android/gms/maps/model/Polyline;
 	protected fun addTileOverlay (Lcom/google/android/gms/maps/model/TileOverlayOptions;)Lcom/google/android/gms/maps/model/TileOverlay;
@@ -244,11 +269,13 @@ public class com/google/maps/android/robolectric/shadows/ShadowGoogleMap {
 	public fun dragMarkerEnd (Lcom/google/android/gms/maps/model/Marker;Lcom/google/android/gms/maps/model/LatLng;)V
 	public fun dragMarkerStart (Lcom/google/android/gms/maps/model/Marker;)V
 	public fun getActiveInfoWindowMarker ()Lcom/google/android/gms/maps/model/Marker;
+	public fun getAdvancedMarkers ()Ljava/util/List;
 	protected fun getCameraPosition ()Lcom/google/android/gms/maps/model/CameraPosition;
 	public fun getCircles ()Ljava/util/List;
 	public fun getContentDescription ()Ljava/lang/String;
 	public fun getGroundOverlays ()Ljava/util/List;
 	public fun getLatLngBoundsForCameraTarget ()Lcom/google/android/gms/maps/model/LatLngBounds;
+	protected fun getMapCapabilities ()Lcom/google/android/gms/maps/model/MapCapabilities;
 	public fun getMapColorScheme ()I
 	public fun getMapStyle ()Lcom/google/android/gms/maps/model/MapStyleOptions;
 	protected fun getMapType ()I
@@ -280,12 +307,15 @@ public class com/google/maps/android/robolectric/shadows/ShadowGoogleMap {
 	public fun removeCircle (Lcom/google/android/gms/maps/model/Circle;)V
 	public fun removeGroundOverlay (Lcom/google/android/gms/maps/model/GroundOverlay;)V
 	public fun removeMarker (Lcom/google/android/gms/maps/model/Marker;)V
+	protected fun removeOnMapCapabilitiesChangedListener (Lcom/google/android/gms/maps/GoogleMap$OnMapCapabilitiesChangedListener;)V
 	public fun removePolygon (Lcom/google/android/gms/maps/model/Polygon;)V
 	public fun removePolyline (Lcom/google/android/gms/maps/model/Polyline;)V
 	public fun removeTileOverlay (Lcom/google/android/gms/maps/model/TileOverlay;)V
 	protected fun resetMinMaxZoomPreference ()V
+	public fun setAdvancedMarkersAvailable (Z)V
 	protected fun setBuildingsEnabled (Z)V
 	protected fun setContentDescription (Ljava/lang/String;)V
+	public fun setDataDrivenStylingAvailable (Z)V
 	protected fun setIndoorEnabled (Z)Z
 	protected fun setInfoWindowAdapter (Lcom/google/android/gms/maps/GoogleMap$InfoWindowAdapter;)V
 	protected fun setLatLngBoundsForCameraTarget (Lcom/google/android/gms/maps/model/LatLngBounds;)V
@@ -360,6 +390,14 @@ public class com/google/maps/android/robolectric/shadows/ShadowGroundOverlay {
 	public fun toString ()Ljava/lang/String;
 }
 
+public class com/google/maps/android/robolectric/shadows/ShadowMapCapabilities {
+	public fun <init> ()V
+	protected fun isAdvancedMarkersAvailable ()Z
+	protected fun isDataDrivenStylingAvailable ()Z
+	public fun setAdvancedMarkersAvailable (Z)V
+	public fun setDataDrivenStylingAvailable (Z)V
+}
+
 public class com/google/maps/android/robolectric/shadows/ShadowMapView : org/robolectric/shadows/ShadowViewGroup {
 	public fun <init> ()V
 	public static fun createFakeGoogleMap ()Lcom/google/android/gms/maps/GoogleMap;
@@ -398,6 +436,7 @@ public class com/google/maps/android/robolectric/shadows/ShadowMarker {
 	protected fun getAlpha ()F
 	public fun getAnchorU ()F
 	public fun getAnchorV ()F
+	public fun getContentDescription ()Ljava/lang/String;
 	public fun getGoogleMap ()Lcom/google/android/gms/maps/GoogleMap;
 	public fun getIcon ()Lcom/google/android/gms/maps/model/BitmapDescriptor;
 	public fun getIconBitmap ()Landroid/graphics/Bitmap;
@@ -419,6 +458,7 @@ public class com/google/maps/android/robolectric/shadows/ShadowMarker {
 	protected fun remove ()V
 	protected fun setAlpha (F)V
 	protected fun setAnchor (FF)V
+	public fun setContentDescription (Ljava/lang/String;)V
 	protected fun setDraggable (Z)V
 	protected fun setFlat (Z)V
 	public fun setGoogleMap (Lcom/google/android/gms/maps/GoogleMap;)V
@@ -434,6 +474,12 @@ public class com/google/maps/android/robolectric/shadows/ShadowMarker {
 	protected fun setZIndex (F)V
 	protected fun showInfoWindow ()V
 	public fun toString ()Ljava/lang/String;
+}
+
+public class com/google/maps/android/robolectric/shadows/ShadowMarkerOptions {
+	public fun <init> ()V
+	protected fun contentDescription (Ljava/lang/String;)Lcom/google/android/gms/maps/model/MarkerOptions;
+	public fun getContentDescription ()Ljava/lang/String;
 }
 
 public class com/google/maps/android/robolectric/shadows/ShadowPolygon {
@@ -656,12 +702,15 @@ public final class com/google/maps/android/robolectric/truth/GoogleMapSubject : 
 	public static final fun assertThat (Lcom/google/android/gms/maps/GoogleMap;)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
 	public final fun cameraPosition ()Lcom/google/maps/android/robolectric/truth/CameraPositionSubject;
 	public final fun cameraTarget ()Lcom/google/maps/android/robolectric/truth/LatLngSubject;
+	public final fun doesNotHaveAdvancedMarkersAvailable ()Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
 	public final fun doesNotShowOnScreen (Lcom/google/android/gms/maps/model/LatLng;)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
 	public final fun firstCircle ()Lcom/google/maps/android/robolectric/truth/CircleSubject;
 	public final fun firstPolygon ()Lcom/google/maps/android/robolectric/truth/PolygonSubject;
 	public final fun firstPolyline ()Lcom/google/maps/android/robolectric/truth/PolylineSubject;
 	public static final fun googleMaps ()Lcom/google/common/truth/Subject$Factory;
 	public final fun hasActiveInfoWindowWithTitle (Ljava/lang/String;)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
+	public final fun hasAdvancedMarkerCount (I)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
+	public final fun hasAdvancedMarkersAvailable ()Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
 	public final fun hasCameraTargetBounds (Lcom/google/android/gms/maps/model/LatLngBounds;)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
 	public final fun hasCameraTargetWithin (Lcom/google/maps/android/robolectric/truth/Distance;)Lcom/google/maps/android/robolectric/truth/LatLngSubject$LatLngTolerance;
 	public final fun hasCircleCount (I)Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
@@ -674,6 +723,7 @@ public final class com/google/maps/android/robolectric/truth/GoogleMapSubject : 
 	public final fun hasMarkerNear (Lcom/google/android/gms/maps/model/LatLng;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasMarkerNear (Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public static synthetic fun hasMarkerNear$default (Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;ILjava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasMarkerWithContentDescription (Ljava/lang/String;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasMarkerWithTag (Ljava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasMarkerWithTitle (Ljava/lang/String;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasNoActiveInfoWindow ()Lcom/google/maps/android/robolectric/truth/GoogleMapSubject;
@@ -767,6 +817,12 @@ public final class com/google/maps/android/robolectric/truth/MarkerSubject : com
 	public final fun hasAlpha (F)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasAlpha (FF)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public static synthetic fun hasAlpha$default (Lcom/google/maps/android/robolectric/truth/MarkerSubject;FFILjava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasCollisionBehavior (I)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasContentDescription (Ljava/lang/String;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasIconView (Landroid/view/View;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasPinBackgroundColor (I)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasPinBorderColor (I)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun hasPinGlyphText (Ljava/lang/String;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasRotation (F)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasRotation (FF)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public static synthetic fun hasRotation$default (Lcom/google/maps/android/robolectric/truth/MarkerSubject;FFILjava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
@@ -776,6 +832,7 @@ public final class com/google/maps/android/robolectric/truth/MarkerSubject : com
 	public final fun hasZIndex (F)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun hasZIndex (FF)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public static synthetic fun hasZIndex$default (Lcom/google/maps/android/robolectric/truth/MarkerSubject;FFILjava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
+	public final fun isAdvancedMarker ()Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun isAt (Lcom/google/android/gms/maps/model/LatLng;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public final fun isAt (Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
 	public static synthetic fun isAt$default (Lcom/google/maps/android/robolectric/truth/MarkerSubject;Lcom/google/android/gms/maps/model/LatLng;Lcom/google/maps/android/robolectric/truth/Distance;ILjava/lang/Object;)Lcom/google/maps/android/robolectric/truth/MarkerSubject;
