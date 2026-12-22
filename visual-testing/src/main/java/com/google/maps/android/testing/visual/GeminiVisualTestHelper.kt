@@ -64,6 +64,16 @@ class GeminiVisualTestHelper(
   private val client: HttpClient = createDefaultHttpClient(),
 ) {
 
+  /**
+   * Creates a [GeminiVisualTestHelper] using the default HTTP client and model resolution.
+   */
+  constructor() : this(preferredModel = null, client = createDefaultHttpClient())
+
+  /**
+   * Creates a [GeminiVisualTestHelper] with an explicit [preferredModel] and the default HTTP client.
+   */
+  constructor(preferredModel: String?) : this(preferredModel = preferredModel, client = createDefaultHttpClient())
+
   companion object {
     private const val TAG = "GeminiVisualTestHelper"
     private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
